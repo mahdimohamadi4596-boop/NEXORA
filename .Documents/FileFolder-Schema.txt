@@ -1,0 +1,95 @@
+
+NEXORA/
+│
+├── ai/
+│   ├── __init__.py
+│   │
+│   ├── llm/
+│   │   ├── __init__.py
+│   │   └── client.py
+│   │
+│   ├── prompts/
+│   │   └── system_prompt.txt
+│   │
+│   ├── rag/
+│   │   ├── __init__.py
+│   │   ├── loader.py
+│   │   ├── chunker.py
+│   │   ├── embeddings.py
+│   │   ├── retriever.py
+│   │   └── pipeline.py
+│   │
+│   └── vectorstore/
+│       └── .gitkeep
+│
+├── backend/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── requirements.txt
+│   │
+│   ├── data/
+│   │   └── products.json
+│   │
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   ├── chat.py
+│   │   └── products.py
+│   │
+│   ├── schemas/
+│   │   ├── __init__.py
+│   │   ├── chat.py
+│   │   └── product.py
+│   │
+│   └── services/
+│       ├── __init__.py
+│       ├── chat_service.py
+│       └── product_service.py
+│
+└── frontend/
+    ├── index.html
+    │
+    ├── assets/
+    │   ├── icon/
+    │   └── thumbnail/
+    │
+    ├── js/
+    │   └── main.js
+    │
+    └── style/
+        └── main.css
+
+
+--------------------------------------------------------------
+
+
+توضیح فایل‌ها
+۱. AI
+فایل	وظیفه
+client.py	ارتباط با API مدل زبانی
+system_prompt.txt	تعریف شخصیت و محدودیت‌های AI
+loader.py	خواندن اطلاعات محصولات
+chunker.py	تقسیم اطلاعات به قطعات کوچک
+embeddings.py	تبدیل متن به بردار
+retriever.py	بازیابی اطلاعات مرتبط
+pipeline.py	هماهنگ‌کردن مراحل RAG
+vectorstore/	نگهداری دیتابیس برداری
+
+۲. Backend
+فایل	وظیفه
+main.py	اجرای FastAPI
+requirements.txt	وابستگی‌های Python
+products.json	اطلاعات محصولات
+routes/chat.py	API چت
+routes/products.py	API محصولات
+schemas/chat.py	اعتبارسنجی پیام‌های چت
+schemas/product.py	اعتبارسنجی اطلاعات محصول
+services/chat_service.py	مدیریت منطق چت و فراخوانی AI
+services/product_service.py	دریافت و پردازش اطلاعات محصولات
+
+۳. Frontend
+فایل	وظیفه
+index.html	ساختار صفحه اصلی
+main.css	طراحی ظاهری
+main.js	تعاملات و ارتباط با Backend
+assets/icon/	آیکون‌ها
+assets/thumbnail/	تصاویر محصولات
