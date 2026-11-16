@@ -1,0 +1,902 @@
+[
+  {
+    "id": "mouse-001",
+    "name": "ماوس گیمینگ Logitech G102",
+    "category": "mouse",
+    "price": 850000,
+    "stock": 18,
+    "description": "ماوس گیمینگ با حسگر دقیق، نورپردازی RGB و طراحی ارگونومیک.",
+    "image": "mouse-001"
+  },
+  {
+    "id": "mouse-002",
+    "name": "ماوس Logitech G502 HERO",
+    "category": "mouse",
+    "price": 2450000,
+    "stock": 9,
+    "description": "ماوس حرفه‌ای با ۱۱ کلید قابل برنامه‌ریزی و حسگر HERO.",
+    "image": "mouse-002"
+  },
+  {
+    "id": "mouse-003",
+    "name": "ماوس بی‌سیم Logitech M185",
+    "category": "mouse",
+    "price": 650000,
+    "stock": 22,
+    "description": "ماوس بی‌سیم ساده با اتصال پایدار و مصرف انرژی کم.",
+    "image": "mouse-003"
+  },
+  {
+    "id": "mouse-004",
+    "name": "ماوس بی‌سیم Logitech M331",
+    "category": "mouse",
+    "price": 1100000,
+    "stock": 14,
+    "description": "ماوس بی‌سیم کم‌صدا با طراحی راحت و حسگر اپتیکال.",
+    "image": "mouse-004"
+  },
+  {
+    "id": "mouse-005",
+    "name": "ماوس گیمینگ Razer DeathAdder Essential",
+    "category": "mouse",
+    "price": 1350000,
+    "stock": 11,
+    "description": "ماوس گیمینگ ارگونومیک با حسگر اپتیکال دقیق.",
+    "image": "mouse-005"
+  },
+  {
+    "id": "mouse-006",
+    "name": "ماوس گیمینگ Redragon M711 Cobra",
+    "category": "mouse",
+    "price": 1250000,
+    "stock": 13,
+    "description": "ماوس گیمینگ RGB با DPI قابل تنظیم و کلیدهای جانبی.",
+    "image": "mouse-006"
+  },
+  {
+    "id": "mouse-007",
+    "name": "ماوس سیمی تسکو TM 2021",
+    "category": "mouse",
+    "price": 280000,
+    "stock": 30,
+    "description": "ماوس اقتصادی سیمی مناسب استفاده روزمره و اداری.",
+    "image": "mouse-007"
+  },
+  {
+    "id": "mouse-008",
+    "name": "ماوس بی‌سیم Rapoo M100",
+    "category": "mouse",
+    "price": 720000,
+    "stock": 17,
+    "description": "ماوس بی‌سیم کم‌صدا با طراحی جمع‌وجور.",
+    "image": "mouse-008"
+  },
+  {
+    "id": "mouse-009",
+    "name": "ماوس گیمینگ Bloody A90",
+    "category": "mouse",
+    "price": 1650000,
+    "stock": 8,
+    "description": "ماوس گیمینگ با کلیدهای سریع و نورپردازی قابل تنظیم.",
+    "image": "mouse-009"
+  },
+  {
+    "id": "mouse-010",
+    "name": "ماوس بی‌سیم Xiaomi Mi Dual Mode",
+    "category": "mouse",
+    "price": 1450000,
+    "stock": 12,
+    "description": "ماوس دوحالته با اتصال بلوتوث و دانگل USB.",
+    "image": "mouse-010"
+  },
+  {
+    "id": "mouse-011",
+    "name": "ماوس گیمینگ Fantech X9 Thor",
+    "category": "mouse",
+    "price": 780000,
+    "stock": 16,
+    "description": "ماوس گیمینگ اقتصادی با نورپردازی RGB.",
+    "image": "mouse-011"
+  },
+  {
+    "id": "mouse-012",
+    "name": "ماوس بی‌سیم HP Z3700",
+    "category": "mouse",
+    "price": 950000,
+    "stock": 10,
+    "description": "ماوس باریک و سبک با طراحی مدرن و اتصال بی‌سیم.",
+    "image": "mouse-012"
+  },
+  {
+    "id": "mouse-013",
+    "name": "ماوس گیمینگ ASUS TUF M3",
+    "category": "mouse",
+    "price": 1550000,
+    "stock": 7,
+    "description": "ماوس گیمینگ با حسگر دقیق و بدنه مقاوم.",
+    "image": "mouse-013"
+  },
+  {
+    "id": "mouse-014",
+    "name": "ماوس سیمی A4Tech OP-720",
+    "category": "mouse",
+    "price": 350000,
+    "stock": 25,
+    "description": "ماوس سیمی بادوام با طراحی ساده برای استفاده روزمره.",
+    "image": "mouse-014"
+  },
+  {
+    "id": "mouse-015",
+    "name": "ماوس گیمینگ Redragon M908 Impact",
+    "category": "mouse",
+    "price": 2150000,
+    "stock": 6,
+    "description": "ماوس MMO با ۱۲ کلید جانبی قابل برنامه‌ریزی.",
+    "image": "mouse-015"
+  },
+  {
+    "id": "keyboard-001",
+    "name": "کیبورد مکانیکال Redragon K552 Kumara",
+    "category": "keyboard",
+    "price": 2350000,
+    "stock": 10,
+    "description": "کیبورد مکانیکال فشرده با سوئیچ‌های قرمز و نورپردازی RGB.",
+    "image": "keyboard-001"
+  },
+  {
+    "id": "keyboard-002",
+    "name": "کیبورد Logitech K120",
+    "category": "keyboard",
+    "price": 480000,
+    "stock": 25,
+    "description": "کیبورد سیمی مقاوم و اقتصادی برای استفاده اداری.",
+    "image": "keyboard-002"
+  },
+  {
+    "id": "keyboard-003",
+    "name": "کیبورد گیمینگ تسکو TK 8018",
+    "category": "keyboard",
+    "price": 950000,
+    "stock": 14,
+    "description": "کیبورد گیمینگ با نور پس‌زمینه و طراحی مناسب بازی.",
+    "image": "keyboard-003"
+  },
+  {
+    "id": "keyboard-004",
+    "name": "کیبورد بی‌سیم Logitech K270",
+    "category": "keyboard",
+    "price": 1450000,
+    "stock": 12,
+    "description": "کیبورد بی‌سیم با دانگل USB و کلیدهای میانبر.",
+    "image": "keyboard-004"
+  },
+  {
+    "id": "keyboard-005",
+    "name": "کیبورد مکانیکال Redragon K617 Fizz",
+    "category": "keyboard",
+    "price": 2650000,
+    "stock": 8,
+    "description": "کیبورد مکانیکال ۶۰ درصد با نورپردازی RGB.",
+    "image": "keyboard-005"
+  },
+  {
+    "id": "keyboard-006",
+    "name": "کیبورد گیمینگ Razer Cynosa Lite",
+    "category": "keyboard",
+    "price": 1850000,
+    "stock": 7,
+    "description": "کیبورد گیمینگ ممبران با نورپردازی و طراحی مقاوم.",
+    "image": "keyboard-006"
+  },
+  {
+    "id": "keyboard-007",
+    "name": "کیبورد A4Tech KR-85",
+    "category": "keyboard",
+    "price": 620000,
+    "stock": 19,
+    "description": "کیبورد سیمی با کلیدهای نرم و طراحی استاندارد.",
+    "image": "keyboard-007"
+  },
+  {
+    "id": "keyboard-008",
+    "name": "کیبورد مکانیکال Logitech G413",
+    "category": "keyboard",
+    "price": 4850000,
+    "stock": 5,
+    "description": "کیبورد مکانیکال حرفه‌ای با بدنه آلومینیومی.",
+    "image": "keyboard-008"
+  },
+  {
+    "id": "keyboard-009",
+    "name": "کیبورد بی‌سیم Rapoo E9050L",
+    "category": "keyboard",
+    "price": 1750000,
+    "stock": 9,
+    "description": "کیبورد بی‌سیم باریک با طراحی مینیمال.",
+    "image": "keyboard-009"
+  },
+  {
+    "id": "keyboard-010",
+    "name": "کیبورد گیمینگ Bloody B135N",
+    "category": "keyboard",
+    "price": 1250000,
+    "stock": 11,
+    "description": "کیبورد گیمینگ با کلیدهای ترکیبی و نورپردازی.",
+    "image": "keyboard-010"
+  },
+  {
+    "id": "keyboard-011",
+    "name": "کیبورد Logitech K380",
+    "category": "keyboard",
+    "price": 2250000,
+    "stock": 8,
+    "description": "کیبورد بلوتوثی جمع‌وجور با قابلیت اتصال به چند دستگاه.",
+    "image": "keyboard-011"
+  },
+  {
+    "id": "keyboard-012",
+    "name": "کیبورد گیمینگ Fantech Maxfit61",
+    "category": "keyboard",
+    "price": 2950000,
+    "stock": 6,
+    "description": "کیبورد مکانیکال ۶۱ کلیدی با نورپردازی RGB.",
+    "image": "keyboard-012"
+  },
+  {
+    "id": "keyboard-013",
+    "name": "کیبورد سیمی HP K1500",
+    "category": "keyboard",
+    "price": 570000,
+    "stock": 20,
+    "description": "کیبورد استاندارد و اقتصادی با کلیدهای نرم.",
+    "image": "keyboard-013"
+  },
+  {
+    "id": "keyboard-014",
+    "name": "کیبورد مکانیکال Aula F2088",
+    "category": "keyboard",
+    "price": 1850000,
+    "stock": 9,
+    "description": "کیبورد مکانیکال با نورپردازی رنگی و طراحی گیمینگ.",
+    "image": "keyboard-014"
+  },
+  {
+    "id": "keyboard-015",
+    "name": "کیبورد بی‌سیم Logitech MK270",
+    "category": "keyboard",
+    "price": 2150000,
+    "stock": 13,
+    "description": "کیبورد بی‌سیم همراه با ماوس برای کاربری روزانه.",
+    "image": "keyboard-015"
+  },
+  {
+    "id": "keyboard-016",
+    "name": "کیبورد گیمینگ تسکو TK 8120",
+    "category": "keyboard",
+    "price": 1100000,
+    "stock": 12,
+    "description": "کیبورد گیمینگ با کلیدهای چندرسانه‌ای و نور پس‌زمینه.",
+    "image": "keyboard-016"
+  },
+  {
+    "id": "keyboard-017",
+    "name": "کیبورد مکانیکال Redragon K630 Dragonborn",
+    "category": "keyboard",
+    "price": 2750000,
+    "stock": 7,
+    "description": "کیبورد مکانیکال ۶۰ درصد با سوئیچ‌های قابل تعویض.",
+    "image": "keyboard-017"
+  },
+  {
+    "id": "keyboard-018",
+    "name": "کیبورد Logitech K400 Plus",
+    "category": "keyboard",
+    "price": 1950000,
+    "stock": 10,
+    "description": "کیبورد بی‌سیم با تاچ‌پد داخلی برای کنترل سیستم.",
+    "image": "keyboard-018"
+  },
+  {
+    "id": "keyboard-019",
+    "name": "کیبورد گیمینگ Razer Ornata V3",
+    "category": "keyboard",
+    "price": 3650000,
+    "stock": 5,
+    "description": "کیبورد گیمینگ با کلیدهای Mecha-Membrane و RGB.",
+    "image": "keyboard-019"
+  },
+  {
+    "id": "keyboard-020",
+    "name": "کیبورد سیمی A4Tech FK10",
+    "category": "keyboard",
+    "price": 690000,
+    "stock": 16,
+    "description": "کیبورد مقاوم با طراحی استاندارد و کلیدهای نرم.",
+    "image": "keyboard-020"
+  },
+  {
+    "id": "keyboard-021",
+    "name": "کیبورد بی‌سیم Microsoft Designer Compact",
+    "category": "keyboard",
+    "price": 3850000,
+    "stock": 4,
+    "description": "کیبورد بلوتوثی باریک با طراحی مینیمال.",
+    "image": "keyboard-021"
+  },
+  {
+    "id": "keyboard-022",
+    "name": "کیبورد گیمینگ Redragon K617-RGB",
+    "category": "keyboard",
+    "price": 2550000,
+    "stock": 8,
+    "description": "کیبورد مکانیکال فشرده با نورپردازی RGB قابل تنظیم.",
+    "image": "keyboard-022"
+  },
+  {
+    "id": "keyboard-023",
+    "name": "کیبورد سیمی Genius KB-100",
+    "category": "keyboard",
+    "price": 430000,
+    "stock": 21,
+    "description": "کیبورد ساده و اقتصادی برای استفاده روزانه.",
+    "image": "keyboard-023"
+  },
+  {
+    "id": "keyboard-024",
+    "name": "کیبورد مکانیکال Aula F75",
+    "category": "keyboard",
+    "price": 4650000,
+    "stock": 5,
+    "description": "کیبورد مکانیکال با اتصال چندگانه و نورپردازی RGB.",
+    "image": "keyboard-024"
+  },
+  {
+    "id": "keyboard-025",
+    "name": "کیبورد گیمینگ ASUS TUF K1",
+    "category": "keyboard",
+    "price": 2350000,
+    "stock": 7,
+    "description": "کیبورد گیمینگ ممبران با استراحتگاه مچ و RGB.",
+    "image": "keyboard-025"
+  },
+  {
+    "id": "mousepad-001",
+    "name": "پد موس گیمینگ Redragon P001",
+    "category": "mousepad",
+    "price": 350000,
+    "stock": 20,
+    "description": "پد موس پارچه‌ای با سطح کنترل‌شده و زیره ضدلغزش.",
+    "image": "mousepad-001"
+  },
+  {
+    "id": "mousepad-002",
+    "name": "پد موس گیمینگ RGB مدل XXL",
+    "category": "mousepad",
+    "price": 950000,
+    "stock": 9,
+    "description": "پد موس بزرگ با نورپردازی RGB و اتصال USB.",
+    "image": "mousepad-002"
+  },
+  {
+    "id": "mousepad-003",
+    "name": "پد موس Logitech Studio Series",
+    "category": "mousepad",
+    "price": 650000,
+    "stock": 14,
+    "description": "پد موس نرم با سطح پارچه‌ای و لبه‌های دوخت‌شده.",
+    "image": "mousepad-003"
+  },
+  {
+    "id": "mousepad-004",
+    "name": "پد موس طبی تسکو TMO 25",
+    "category": "mousepad",
+    "price": 420000,
+    "stock": 16,
+    "description": "پد موس طبی با استراحتگاه ژله‌ای مچ دست.",
+    "image": "mousepad-004"
+  },
+  {
+    "id": "mousepad-005",
+    "name": "پد موس گیمینگ SteelSeries QcK",
+    "category": "mousepad",
+    "price": 1250000,
+    "stock": 7,
+    "description": "پد موس پارچه‌ای با سطح دقیق و زیره لاستیکی.",
+    "image": "mousepad-005"
+  },
+  {
+    "id": "mousepad-006",
+    "name": "پد موس گیمینگ Fantech MP80",
+    "category": "mousepad",
+    "price": 480000,
+    "stock": 13,
+    "description": "پد موس متوسط با سطح مناسب بازی و حرکت روان.",
+    "image": "mousepad-006"
+  },
+  {
+    "id": "mousepad-007",
+    "name": "پد موس طرح نقشه جهان XXL",
+    "category": "mousepad",
+    "price": 550000,
+    "stock": 11,
+    "description": "پد موس بزرگ با طرح نقشه جهان و سطح پارچه‌ای.",
+    "image": "mousepad-007"
+  },
+  {
+    "id": "mousepad-008",
+    "name": "پد موس گیمینگ Razer Gigantus V2",
+    "category": "mousepad",
+    "price": 1350000,
+    "stock": 6,
+    "description": "پد موس نرم با سطح میکروبافت و زیره ضدلغزش.",
+    "image": "mousepad-008"
+  },
+  {
+    "id": "mousepad-009",
+    "name": "پد موس طبی A4Tech",
+    "category": "mousepad",
+    "price": 290000,
+    "stock": 18,
+    "description": "پد موس اداری با تکیه‌گاه نرم برای مچ دست.",
+    "image": "mousepad-009"
+  },
+  {
+    "id": "mousepad-010",
+    "name": "پد موس گیمینگ Corsair MM300",
+    "category": "mousepad",
+    "price": 1150000,
+    "stock": 8,
+    "description": "پد موس با سطح پارچه‌ای و لبه‌های مقاوم دوخت‌شده.",
+    "image": "mousepad-010"
+  },
+  {
+    "id": "headphone-001",
+    "name": "هدفون گیمینگ Redragon H510 Zeus",
+    "category": "headphone",
+    "price": 2850000,
+    "stock": 7,
+    "description": "هدفون گیمینگ با صدای فراگیر مجازی و میکروفون جداشونده.",
+    "image": "headphone-001"
+  },
+  {
+    "id": "headphone-002",
+    "name": "هدفون Logitech H390",
+    "category": "headphone",
+    "price": 1950000,
+    "stock": 10,
+    "description": "هدست USB با میکروفون حذف نویز و کنترل صدا.",
+    "image": "headphone-002"
+  },
+  {
+    "id": "headphone-003",
+    "name": "هدفون گیمینگ Razer BlackShark V2 X",
+    "category": "headphone",
+    "price": 3450000,
+    "stock": 5,
+    "description": "هدست گیمینگ سبک با صدای دقیق و میکروفون قدرتمند.",
+    "image": "headphone-003"
+  },
+  {
+    "id": "headphone-004",
+    "name": "هدفون JBL Tune 520BT",
+    "category": "headphone",
+    "price": 2850000,
+    "stock": 8,
+    "description": "هدفون بلوتوثی با باتری بادوام و طراحی تاشو.",
+    "image": "headphone-004"
+  },
+  {
+    "id": "headphone-005",
+    "name": "هدفون تسکو TH 5124",
+    "category": "headphone",
+    "price": 1250000,
+    "stock": 12,
+    "description": "هدفون سیمی با میکروفون داخلی و طراحی راحت.",
+    "image": "headphone-005"
+  },
+  {
+    "id": "earphone-001",
+    "name": "هندزفری سیمی Samsung EO-IA500",
+    "category": "earphone",
+    "price": 450000,
+    "stock": 20,
+    "description": "هندزفری سیمی با کیفیت صدای مناسب و میکروفون داخلی.",
+    "image": "earphone-001"
+  },
+  {
+    "id": "earphone-002",
+    "name": "هندزفری بلوتوثی QCY T13",
+    "category": "earphone",
+    "price": 1350000,
+    "stock": 14,
+    "description": "هندزفری بی‌سیم با میکروفون دوگانه و شارژدهی مناسب.",
+    "image": "earphone-002"
+  },
+  {
+    "id": "earphone-003",
+    "name": "هندزفری بلوتوثی Haylou GT7 Neo",
+    "category": "earphone",
+    "price": 1150000,
+    "stock": 11,
+    "description": "هندزفری بی‌سیم سبک با اتصال بلوتوث پایدار.",
+    "image": "earphone-003"
+  },
+  {
+    "id": "earphone-004",
+    "name": "هندزفری سیمی JBL C100SI",
+    "category": "earphone",
+    "price": 550000,
+    "stock": 17,
+    "description": "هندزفری سیمی با صدای باس مناسب و میکروفون.",
+    "image": "earphone-004"
+  },
+  {
+    "id": "earphone-005",
+    "name": "هندزفری بلوتوثی Anker Soundcore R50i",
+    "category": "earphone",
+    "price": 1850000,
+    "stock": 9,
+    "description": "هندزفری بلوتوثی با باس قدرتمند و شارژدهی طولانی.",
+    "image": "earphone-005"
+  },
+  {
+    "id": "speaker-001",
+    "name": "اسپیکر رومیزی Logitech Z120",
+    "category": "speaker",
+    "price": 950000,
+    "stock": 12,
+    "description": "اسپیکر دو تکه کوچک با تغذیه USB و صدای استریو.",
+    "image": "speaker-001"
+  },
+  {
+    "id": "speaker-002",
+    "name": "اسپیکر گیمینگ Redragon GS500 Stentor",
+    "category": "speaker",
+    "price": 1450000,
+    "stock": 8,
+    "description": "اسپیکر رومیزی با طراحی گیمینگ و صدای استریو.",
+    "image": "speaker-002"
+  },
+  {
+    "id": "speaker-003",
+    "name": "اسپیکر تسکو TS 2193",
+    "category": "speaker",
+    "price": 1250000,
+    "stock": 11,
+    "description": "اسپیکر دو تکه با ورودی AUX و طراحی رومیزی.",
+    "image": "speaker-003"
+  },
+  {
+    "id": "speaker-004",
+    "name": "اسپیکر Logitech Z407",
+    "category": "speaker",
+    "price": 6850000,
+    "stock": 4,
+    "description": "سیستم صوتی رومیزی با ساب‌ووفر و اتصال بلوتوث.",
+    "image": "speaker-004"
+  },
+  {
+    "id": "speaker-005",
+    "name": "اسپیکر Creative Pebble V2",
+    "category": "speaker",
+    "price": 1850000,
+    "stock": 9,
+    "description": "اسپیکر جمع‌وجور با طراحی مدرن و صدای استریو.",
+    "image": "speaker-005"
+  },
+  {
+    "id": "speaker-006",
+    "name": "اسپیکر گیمینگ Fantech GS202",
+    "category": "speaker",
+    "price": 1100000,
+    "stock": 13,
+    "description": "اسپیکر رومیزی با نورپردازی RGB و اتصال USB.",
+    "image": "speaker-006"
+  },
+  {
+    "id": "speaker-007",
+    "name": "اسپیکر تسکو TS 2063",
+    "category": "speaker",
+    "price": 750000,
+    "stock": 16,
+    "description": "اسپیکر دو کاناله اقتصادی مناسب کامپیوتر.",
+    "image": "speaker-007"
+  },
+  {
+    "id": "speaker-008",
+    "name": "اسپیکر Genius SP-HF180",
+    "category": "speaker",
+    "price": 1450000,
+    "stock": 7,
+    "description": "اسپیکر رومیزی چوبی با صدای استریو.",
+    "image": "speaker-008"
+  },
+  {
+    "id": "speaker-009",
+    "name": "اسپیکر Logitech Z313",
+    "category": "speaker",
+    "price": 3650000,
+    "stock": 5,
+    "description": "سیستم صوتی ۲.۱ کاناله با ساب‌ووفر مستقل.",
+    "image": "speaker-009"
+  },
+  {
+    "id": "speaker-010",
+    "name": "اسپیکر رومیزی تسکو TS 2050",
+    "category": "speaker",
+    "price": 580000,
+    "stock": 18,
+    "description": "اسپیکر کامپکت با اتصال سیمی مناسب استفاده روزانه.",
+    "image": "speaker-010"
+  },
+  {
+    "id": "wifi-001",
+    "name": "دانگل وای‌فای TP-Link TL-WN725N",
+    "category": "wifi-adapter",
+    "price": 550000,
+    "stock": 20,
+    "description": "دانگل وای‌فای نانو با سرعت ۱۵۰ مگابیت بر ثانیه.",
+    "image": "wifi-001"
+  },
+  {
+    "id": "wifi-002",
+    "name": "دانگل وای‌فای TP-Link TL-WN823N",
+    "category": "wifi-adapter",
+    "price": 850000,
+    "stock": 14,
+    "description": "دانگل وای‌فای USB با سرعت ۳۰۰ مگابیت بر ثانیه.",
+    "image": "wifi-002"
+  },
+  {
+    "id": "wifi-003",
+    "name": "دانگل وای‌فای D-Link DWA-131",
+    "category": "wifi-adapter",
+    "price": 750000,
+    "stock": 12,
+    "description": "آداپتور وای‌فای نانو با اتصال USB و استاندارد N.",
+    "image": "wifi-003"
+  },
+  {
+    "id": "wifi-004",
+    "name": "دانگل وای‌فای TP-Link Archer T2U Nano",
+    "category": "wifi-adapter",
+    "price": 1350000,
+    "stock": 8,
+    "description": "دانگل دو بانده با پشتیبانی از فرکانس ۲.۴ و ۵ گیگاهرتز.",
+    "image": "wifi-004"
+  },
+  {
+    "id": "wifi-005",
+    "name": "دانگل وای‌فای ASUS USB-AC53 Nano",
+    "category": "wifi-adapter",
+    "price": 1850000,
+    "stock": 6,
+    "description": "آداپتور وای‌فای دو بانده با طراحی بسیار کوچک.",
+    "image": "wifi-005"
+  },
+  {
+    "id": "bluetooth-001",
+    "name": "دانگل بلوتوث TP-Link UB400",
+    "category": "bluetooth-adapter",
+    "price": 450000,
+    "stock": 20,
+    "description": "دانگل بلوتوث USB با پشتیبانی از نسخه ۴.۰.",
+    "image": "bluetooth-001"
+  },
+  {
+    "id": "bluetooth-002",
+    "name": "دانگل بلوتوث Orico BTA-508",
+    "category": "bluetooth-adapter",
+    "price": 650000,
+    "stock": 15,
+    "description": "آداپتور بلوتوث USB با اتصال پایدار و ابعاد کوچک.",
+    "image": "bluetooth-002"
+  },
+  {
+    "id": "bluetooth-003",
+    "name": "دانگل بلوتوث UGREEN CM390",
+    "category": "bluetooth-adapter",
+    "price": 850000,
+    "stock": 10,
+    "description": "دانگل بلوتوث نسخه ۵.۰ مناسب اتصال لوازم جانبی.",
+    "image": "bluetooth-003"
+  },
+  {
+    "id": "bluetooth-004",
+    "name": "دانگل بلوتوث Baseus BA04",
+    "category": "bluetooth-adapter",
+    "price": 750000,
+    "stock": 12,
+    "description": "آداپتور بلوتوث با طراحی کوچک و اتصال USB.",
+    "image": "bluetooth-004"
+  },
+  {
+    "id": "bluetooth-005",
+    "name": "دانگل بلوتوث ASUS USB-BT500",
+    "category": "bluetooth-adapter",
+    "price": 1250000,
+    "stock": 7,
+    "description": "دانگل بلوتوث ۵.۰ با سرعت و پایداری مناسب.",
+    "image": "bluetooth-005"
+  },
+  {
+    "id": "accessory-001",
+    "name": "هاب USB سه پورت TP-Link UH400",
+    "category": "usb-hub",
+    "price": 950000,
+    "stock": 12,
+    "description": "هاب USB جمع‌وجور برای افزایش تعداد درگاه‌های کامپیوتر.",
+    "image": "accessory-001"
+  },
+  {
+    "id": "accessory-002",
+    "name": "هاب USB چهار پورت Orico",
+    "category": "usb-hub",
+    "price": 650000,
+    "stock": 18,
+    "description": "هاب چهار پورت USB مناسب اتصال هم‌زمان تجهیزات جانبی.",
+    "image": "accessory-002"
+  },
+  {
+    "id": "accessory-003",
+    "name": "کابل HDMI سه متری",
+    "category": "cable",
+    "price": 280000,
+    "stock": 25,
+    "description": "کابل HDMI مناسب انتقال تصویر و صدا با کیفیت بالا.",
+    "image": "accessory-003"
+  },
+  {
+    "id": "accessory-004",
+    "name": "کابل DisplayPort یک و نیم متری",
+    "category": "cable",
+    "price": 450000,
+    "stock": 14,
+    "description": "کابل DisplayPort مناسب اتصال مانیتور به کامپیوتر.",
+    "image": "accessory-004"
+  },
+  {
+    "id": "accessory-005",
+    "name": "کابل USB Type-C",
+    "category": "cable",
+    "price": 180000,
+    "stock": 30,
+    "description": "کابل USB-C مناسب انتقال داده و شارژ دستگاه‌های سازگار.",
+    "image": "accessory-005"
+  },
+  {
+    "id": "accessory-006",
+    "name": "تبدیل USB به Type-C",
+    "category": "adapter",
+    "price": 120000,
+    "stock": 22,
+    "description": "مبدل کوچک USB به Type-C برای اتصال تجهیزات جانبی.",
+    "image": "accessory-006"
+  },
+  {
+    "id": "accessory-007",
+    "name": "پایه نگهدارنده هدفون رومیزی",
+    "category": "headphone-stand",
+    "price": 450000,
+    "stock": 13,
+    "description": "پایه رومیزی برای نگهداری مرتب هدفون و هدست.",
+    "image": "accessory-007"
+  },
+  {
+    "id": "accessory-008",
+    "name": "پایه خنک‌کننده لپ‌تاپ DeepCool N200",
+    "category": "laptop-cooler",
+    "price": 850000,
+    "stock": 9,
+    "description": "پایه خنک‌کننده با فن داخلی برای کاهش دمای لپ‌تاپ.",
+    "image": "accessory-008"
+  },
+  {
+    "id": "accessory-009",
+    "name": "پایه مانیتور رومیزی",
+    "category": "monitor-stand",
+    "price": 1250000,
+    "stock": 7,
+    "description": "پایه رومیزی برای تنظیم ارتفاع و بهبود موقعیت مانیتور.",
+    "image": "accessory-009"
+  },
+  {
+    "id": "accessory-010",
+    "name": "وب‌کم Logitech C270",
+    "category": "webcam",
+    "price": 1850000,
+    "stock": 8,
+    "description": "وب‌کم HD با میکروفون داخلی برای تماس تصویری.",
+    "image": "accessory-010"
+  },
+  {
+    "id": "accessory-011",
+    "name": "میکروفون USB Fifine K669B",
+    "category": "microphone",
+    "price": 2650000,
+    "stock": 5,
+    "description": "میکروفون رومیزی USB مناسب ضبط صدا و استریم.",
+    "image": "accessory-011"
+  },
+  {
+    "id": "accessory-012",
+    "name": "فلش مموری SanDisk Ultra 64GB",
+    "category": "flash-memory",
+    "price": 550000,
+    "stock": 20,
+    "description": "فلش مموری ۶۴ گیگابایتی با رابط USB 3.0.",
+    "image": "accessory-012"
+  },
+  {
+    "id": "accessory-013",
+    "name": "کارت‌خوان چندکاره USB 3.0",
+    "category": "card-reader",
+    "price": 350000,
+    "stock": 16,
+    "description": "کارت‌خوان چندکاره برای خواندن کارت‌های حافظه.",
+    "image": "accessory-013"
+  },
+  {
+    "id": "accessory-014",
+    "name": "پد تمیزکننده صفحه نمایش",
+    "category": "cleaning-kit",
+    "price": 220000,
+    "stock": 24,
+    "description": "مجموعه تمیزکننده نمایشگر و تجهیزات الکترونیکی.",
+    "image": "accessory-014"
+  },
+  {
+    "id": "accessory-015",
+    "name": "کابل شبکه CAT6 پنج متری",
+    "category": "network-cable",
+    "price": 250000,
+    "stock": 18,
+    "description": "کابل شبکه CAT6 مناسب اتصال کامپیوتر به مودم و روتر.",
+    "image": "accessory-015"
+  },
+  {
+    "id": "accessory-016",
+    "name": "تبدیل USB به LAN گیگابیتی",
+    "category": "network-adapter",
+    "price": 950000,
+    "stock": 9,
+    "description": "مبدل USB به شبکه LAN برای دستگاه‌های فاقد درگاه اترنت.",
+    "image": "accessory-016"
+  },
+  {
+    "id": "accessory-017",
+    "name": "کابل افزایش طول USB سه متری",
+    "category": "cable",
+    "price": 180000,
+    "stock": 21,
+    "description": "کابل افزایش طول USB برای دسترسی راحت‌تر به تجهیزات.",
+    "image": "accessory-017"
+  },
+  {
+    "id": "accessory-018",
+    "name": "محافظ برق کامپیوتر شش خانه",
+    "category": "power-strip",
+    "price": 850000,
+    "stock": 10,
+    "description": "چندراهی برق دارای کلید و محافظ برای تجهیزات کامپیوتری.",
+    "image": "accessory-018"
+  },
+  {
+    "id": "accessory-019",
+    "name": "مبدل VGA به HDMI",
+    "category": "adapter",
+    "price": 550000,
+    "stock": 11,
+    "description": "مبدل تصویر VGA به HDMI برای اتصال نمایشگرهای مختلف.",
+    "image": "accessory-019"
+  },
+  {
+    "id": "accessory-020",
+    "name": "چراغ LED مانیتور USB",
+    "category": "monitor-light",
+    "price": 1150000,
+    "stock": 6,
+    "description": "چراغ LED قابل نصب روی مانیتور برای نورپردازی میز کار.",
+    "image": "accessory-020"
+  }
+]
