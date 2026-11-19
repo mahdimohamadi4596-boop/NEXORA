@@ -1,0 +1,232 @@
+/* ===== Hero: ساختار مشترک ===== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  isolation: isolate;
+}
+
+.hero-track {
+  position: relative;
+  height: 100%;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-base), visibility var(--transition-base);
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-title {
+  font-size: var(--font-size-2xl);
+  line-height: 1.5;
+  margin-bottom: var(--space-3);
+}
+
+.hero-subtitle {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-5);
+}
+
+/* ===== کنترل‌ها ===== */
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-primary);
+  font-size: 18px;
+  box-shadow: var(--shadow-md);
+  z-index: 3;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.hero-arrow:hover {
+  background: var(--color-white);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.hero-prev {
+  inset-inline-end: 16px;
+}
+
+.hero-next {
+  inset-inline-start: 16px;
+}
+
+.hero-dots {
+  position: absolute;
+  bottom: 16px;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 3;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.5);
+  transition: width var(--transition-base), background var(--transition-base);
+}
+
+.hero-dot.is-active {
+  width: 24px;
+  background: var(--color-white);
+}
+
+/* ===== نسخه full: تصویر تمام‌عرض ===== */
+.hero-full {
+  height: 460px;
+}
+
+.hero-full .hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, rgba(20, 33, 61, 0.9) 0%, rgba(20, 33, 61, 0.45) 55%, rgba(20, 33, 61, 0.1) 100%);
+}
+
+.hero-full .hero-content {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 8%;
+  transform: translateY(-50%);
+  max-width: 440px;
+  z-index: 2;
+  color: var(--color-white);
+}
+
+.hero-full .hero-title {
+  color: var(--color-white);
+}
+
+.hero-full .hero-subtitle {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-full .btn-primary {
+  background: var(--color-white);
+  color: var(--color-primary);
+}
+
+.hero-full .btn-primary:hover {
+  background: var(--color-primary-soft);
+}
+
+/* ===== نسخه split: متن و تصویر کنار هم ===== */
+.hero-split {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-split .hero-track {
+  min-height: 420px;
+}
+
+.hero-split .hero-slide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+
+.hero-split .hero-media {
+  position: relative;
+  inset: auto;
+  order: 2;
+  min-height: 420px;
+}
+
+.hero-split .hero-content {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--space-7);
+  color: var(--color-text);
+}
+
+.hero-split .hero-title {
+  color: var(--color-primary);
+}
+
+.hero-split .hero-subtitle {
+  color: var(--color-text-muted);
+}
+
+.hero-split .hero-dot {
+  background: var(--color-border);
+}
+
+.hero-split .hero-dot.is-active {
+  background: var(--color-primary);
+}
+
+/* ===== صفحه خانه ===== */
+.hero + .home-categories {
+  margin-top: var(--space-7);
+}
+
+.home-products {
+  margin-top: var(--space-7);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .hero-full {
+    height: 380px;
+  }
+
+  .hero-full .hero-content {
+    inset-inline-end: 6%;
+    max-width: 80%;
+  }
+
+  .hero-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .hero-split .hero-track {
+    min-height: 540px;
+  }
+
+  .hero-split .hero-slide {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-split .hero-media {
+    order: 0;
+    min-height: 220px;
+  }
+
+  .hero-split .hero-content {
+    order: 1;
+    padding: var(--space-5);
+  }
+}

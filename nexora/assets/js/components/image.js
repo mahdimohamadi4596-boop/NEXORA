@@ -1,0 +1,18 @@
+// تصویر محصول با Placeholder طراحی‌شده
+// اگر فایل تصویر وجود نداشته باشد، تگ img حذف می‌شود و Placeholder دیده می‌شود.
+import { escapeHtml } from "../core/utils.js";
+
+export function productImage({ src, alt, label }) {
+  const image = src
+    ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" onerror="this.remove()">`
+    : "";
+
+  return `
+    <div class="product-image">
+      <div class="product-placeholder" aria-hidden="true">
+        <span>${escapeHtml(label)}</span>
+      </div>
+      ${image}
+    </div>
+  `;
+}

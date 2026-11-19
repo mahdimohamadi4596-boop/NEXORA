@@ -1,5 +1,10 @@
 // نقطه ورود اصلی NEXORA
-// در روزهای بعد، Router، Store و کامپوننت‌ها از اینجا فراخوانی می‌شوند.
+import { registerRoute, startRouter } from "./core/router.js";
+import { renderHome } from "./pages/home.js";
+import { renderProducts } from "./pages/products.js";
+import { renderCategories } from "./pages/categories.js";
+import { renderCategory } from "./pages/category.js";
+import { renderNotFound } from "./pages/not-found.js";
 
 const SITE_NAME = "NEXORA";
 
@@ -10,16 +15,16 @@ function renderHeader() {
   mount.innerHTML = `
     <header class="site-header">
       <div class="header-inner">
-        <a href="index.html" class="header-logo">${SITE_NAME}</a>
+        <a href="#/" class="header-logo">${SITE_NAME}</a>
         <nav class="header-nav">
-          <a href="index.html">خانه</a>
-          <a href="#">محصولات</a>
-          <a href="#">دسته‌بندی‌ها</a>
-          <a href="#">سبد خرید</a>
-          <a href="#">حساب کاربری</a>
-          <a href="#">جستجو</a>
+          <a href="#/">خانه</a>
+          <a href="#/products">محصولات</a>
+          <a href="#/categories">دسته‌بندی‌ها</a>
+          <a href="#/cart">سبد خرید</a>
+          <a href="#/account">حساب کاربری</a>
+          <a href="#/products">جستجو</a>
         </nav>
-        <a href="#" class="header-auth">ثبت‌نام کنید / وارد شوید</a>
+        <a href="#/account" class="header-auth">ثبت‌نام کنید / وارد شوید</a>
       </div>
     </header>
   `;
@@ -33,28 +38,23 @@ function renderFooter() {
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-logo">${SITE_NAME}</div>
-        <p>فروشگاه لوازم جانبی کامپیوتر</p>
+        <p>فروشگاه نمایشی لوازم جانبی کامپیوتر</p>
       </div>
     </footer>
   `;
 }
 
-function renderDayOnePlaceholder() {
-  const app = document.getElementById("app");
-  if (!app) return;
-
-  app.innerHTML = `
-    <section class="card-placeholder">
-      <h2>روز اول آماده است</h2>
-      <p>ساختار پروژه، سیستم بصری و شل صفحه با موفقیت بارگذاری شدند.</p>
-    </section>
-  `;
-}
-
 function init() {
   renderHeader();
-  renderDayOnePlaceholder();
   renderFooter();
+
+  registerRoute("/", renderHome);
+  registerRoute("/products", renderProducts);
+  registerRoute("/categories", renderCategories);
+  registerRoute("/category/:slug", renderCategory);
+  registerRoute("*", renderNotFound);
+
+  startRouter();
 }
 
 document.addEventListener("DOMContentLoaded", init);

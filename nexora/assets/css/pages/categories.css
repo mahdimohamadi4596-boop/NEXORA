@@ -1,0 +1,178 @@
+/* ===== کادر شیشه‌ای سرمه‌ای ===== */
+.glass-panel {
+  position: relative;
+  padding: var(--space-5);
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(20, 33, 61, 0.88) 0%, rgba(43, 63, 107, 0.72) 100%);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 20px 50px rgba(20, 33, 61, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+/* ===== عنوان داخل کادر ===== */
+.glass-title {
+  text-align: center;
+  margin-bottom: var(--space-5);
+}
+
+.glass-title h2 {
+  color: var(--color-white);
+  font-size: var(--font-size-xl);
+}
+
+.glass-title p {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-1);
+}
+
+/* ===== کارت دسته (فقط آیکون و نام) ===== */
+.category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+  color: var(--color-white);
+  transition: transform var(--transition-base), background var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.category-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.category-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--color-white);
+  transition: background var(--transition-base), color var(--transition-base);
+}
+
+.category-card:hover .category-icon {
+  background: var(--color-white);
+  color: var(--color-primary);
+}
+
+.category-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.category-name {
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+}
+
+/* ===== گرید (صفحه همه دسته‌ها) ===== */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-4);
+}
+
+/* ===== اسلایدر (صفحه خانه) ===== */
+.category-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.category-viewport {
+  --visible: 4;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.category-track {
+  display: flex;
+  gap: var(--space-4);
+  transition: transform var(--transition-base);
+  will-change: transform;
+}
+
+.category-track > .category-card {
+  flex: 0 0 calc((100% - (var(--visible) - 1) * var(--space-4)) / var(--visible));
+}
+
+.slider-arrow {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--color-white);
+  font-size: 16px;
+  transition: background var(--transition-fast), opacity var(--transition-fast);
+}
+
+.slider-arrow:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.slider-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.category-slider.is-static .slider-arrow {
+  display: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .category-viewport {
+    --visible: 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .glass-panel {
+    padding: var(--space-4);
+    border-radius: 22px;
+  }
+
+  .glass-title {
+    margin-bottom: var(--space-4);
+  }
+
+  .category-viewport {
+    --visible: 2;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+
+  .category-card {
+    padding: var(--space-4) var(--space-2);
+  }
+
+  .slider-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+}
