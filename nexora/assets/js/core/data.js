@@ -4,6 +4,7 @@
 const PRODUCTS_URL = "data/products.json";
 const BANNERS_URL = "data/banners.json";
 const PROMOTIONS_URL = "data/promotions.json";
+const REVIEWS_URL = "data/reviews.json";
 
 let productsCache = null;
 let bannersCache = null;
@@ -43,6 +44,11 @@ export async function loadBanners() {
     bannersCache = data.banners;
   }
   return bannersCache;
+}
+
+export async function loadReviews() {
+  const data = await fetchJson(REVIEWS_URL);
+  return data.reviews;
 }
 
 export async function loadPromotions() {

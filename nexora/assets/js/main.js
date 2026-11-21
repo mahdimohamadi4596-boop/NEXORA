@@ -6,6 +6,8 @@ import { renderProducts } from "./pages/products.js";
 import { renderCategories } from "./pages/categories.js";
 import { renderCategory } from "./pages/category.js";
 import { renderSearch } from "./pages/search.js";
+import { renderProduct } from "./pages/product.js";
+import { updateCartBadge } from "./core/cart.js";
 import { renderNotFound } from "./pages/not-found.js";
 import { footerMarkup } from "./components/footer.js";
 import { bottomNavMarkup, activeNavKey } from "./components/bottom-nav.js";
@@ -30,7 +32,7 @@ function renderHeader() {
           <a href="#/">خانه</a>
           <a href="#/products">محصولات</a>
           <a href="#/categories">دسته‌بندی‌ها</a>
-          <a href="#/cart">سبد خرید</a>
+          <a href="#/cart">سبد خرید <span class="cart-count" hidden>0</span></a>
           <a href="#/account">حساب کاربری</a>
         </nav>
         <a href="#/account" class="header-auth">ثبت‌نام کنید / وارد شوید</a>
@@ -83,6 +85,7 @@ async function renderFooter() {
 
 function init() {
   renderHeader();
+  updateCartBadge();
   renderBottomNav();
   renderFooter();
 
@@ -91,6 +94,7 @@ function init() {
   registerRoute("/categories", renderCategories);
   registerRoute("/category/:slug", renderCategory);
   registerRoute("/search/:term", renderSearch);
+  registerRoute("/product/:id", renderProduct);
   registerRoute("*", renderNotFound);
 
   window.addEventListener("hashchange", updateActiveNav);

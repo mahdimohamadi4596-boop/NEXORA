@@ -408,8 +408,8 @@
                                                 "lighting":  "RGB",
                                                 "key_count":  84
                                             },
-                         "image":  "assets/images/products/keyboard/keyboard-01.webp",
-                         "image_name":  "keyboard-01.webp",
+                         "image":  "assets/images/products/keyboard/keyboard-01.png",
+                         "image_name":  "keyboard-01.png",
                          "sold":  132,
                          "is_new":  false,
                          "is_featured":  false,

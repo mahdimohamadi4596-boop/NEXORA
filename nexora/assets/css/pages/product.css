@@ -1,0 +1,1258 @@
+/* ===== مسیر صفحه ===== */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-5);
+}
+
+.breadcrumb a:hover {
+  color: var(--color-primary);
+}
+
+/* ===== چیدمان اصلی: گالری و اطلاعات ===== */
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.product-gallery {
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.product-gallery .product-image {
+  aspect-ratio: 1 / 1;
+}
+
+.product-brand {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  letter-spacing: 0.5px;
+}
+
+.product-info h1 {
+  font-size: 26px;
+  margin-block: var(--space-1) var(--space-3);
+  color: var(--color-black);
+}
+
+.product-desc {
+  color: var(--color-text-muted);
+  line-height: 1.9;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+}
+
+.price-now {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.price-old {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.stock-row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ===== انتخاب تعداد و افزودن به سبد ===== */
+.buy-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block: var(--space-5);
+}
+
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.qty-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 18px;
+  transition: background var(--transition-fast), opacity var(--transition-fast);
+}
+
+.qty-btn:hover:not(:disabled) {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.qty-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.qty-value {
+  min-width: 40px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.add-to-cart {
+  flex: 1;
+}
+
+.add-to-cart:disabled {
+  background: var(--color-border);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== مشخصات فنی ===== */
+.info-heading {
+  font-size: var(--font-size-lg);
+  color: var(--color-primary);
+  margin-block: var(--space-5) var(--space-3);
+}
+
+.spec-list {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+}
+
+.spec-row:nth-child(odd) {
+  background: var(--color-surface);
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+}
+
+.spec-row dt {
+  color: var(--color-text-muted);
+}
+
+.spec-row dd {
+  margin: 0;
+  font-weight: 500;
+  text-align: left;
+}
+
+/* ===== فروشندگان: کادر با منوی بازشونده ===== */
+.seller-box {
+  margin-top: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.seller-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--color-white);
+  text-align: right;
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+}
+
+.seller-toggle strong {
+  color: var(--color-primary);
+}
+
+.seller-toggle .chevron {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--color-primary);
+  transition: transform var(--transition-fast);
+}
+
+.seller-box.is-open .chevron {
+  transform: rotate(180deg);
+}
+
+.seller-list {
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.seller-list[hidden] {
+  display: none;
+}
+
+.seller-item {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
+}
+
+.seller-item:last-child {
+  border-bottom: none;
+}
+
+.seller-item.is-selected {
+  background: var(--color-primary-soft);
+}
+
+.seller-item p {
+  color: var(--color-text-muted);
+}
+
+.seller-item strong {
+  color: var(--color-text);
+}
+
+.seller-name {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.seller-tag {
+  margin-inline-start: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ===== کادر نظرات ===== */
+.reviews-box {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: 28px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.reviews-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.reviews-head h2 {
+  font-size: var(--font-size-xl);
+  color: var(--color-primary);
+}
+
+.reviews-head p {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.reviews-score {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.reviews-score strong {
+  font-size: 32px;
+  color: var(--color-primary);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.review-card {
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.review-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.review-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.review-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--color-white);
+}
+
+.review-avatar svg {
+  width: 22px;
+  height: 22px;
+}
+
+.review-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.review-tag {
+  padding: 2px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.review-tag.is-buyer {
+  background: #E6F4EC;
+  color: var(--color-success);
+}
+
+.review-tag.is-viewer {
+  background: #ECEEF2;
+  color: var(--color-text-muted);
+}
+
+.review-stars {
+  display: flex;
+  gap: 2px;
+  margin-top: 4px;
+}
+
+.star {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #C7CCD6;
+  stroke-width: 1.5;
+}
+
+.star.is-on {
+  fill: #E0A526;
+  stroke: #E0A526;
+}
+
+.review-date {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.review-text {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-sm);
+  line-height: 1.8;
+}
+
+/* ===== شمارنده سبد خرید در هدر ===== */
+.cart-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-inline-start: 4px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cart-count[hidden] {
+  display: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .product-detail {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}
+
+@media (max-width: 768px) {
+  .product-info h1 {
+    font-size: 22px;
+  }
+
+  .reviews-box {
+    padding: var(--space-4);
+    border-radius: 22px;
+  }
+
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .buy-row {
+    flex-wrap: wrap;
+  }
+
+  .add-to-cart {
+    width: 100%;
+  }
+}
+/* ===== اصلاحات: نظرات تمام‌عرض با پس‌زمینه سرمه‌ای ===== */
+.reviews-grid {
+  grid-template-columns: 1fr;
+}
+
+.review-card {
+  background: linear-gradient(135deg, #14213D 0%, #2B3F6B 100%);
+  border-color: transparent;
+  box-shadow: var(--shadow-md);
+}
+
+.review-card strong {
+  color: var(--color-white);
+}
+
+.review-text {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.review-date {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.review-avatar {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.review-tag.is-buyer {
+  background: #2E7D5B;
+  color: var(--color-white);
+}
+
+.review-tag.is-viewer {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--color-white);
+}
+
+.star {
+  stroke: rgba(255, 255, 255, 0.45);
+}
+
+.star.is-on {
+  fill: #E0A526;
+  stroke: #E0A526;
+}
+
+/* ===== فروشندگان: قابل انتخاب ===== */
+.seller-item {
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.seller-item:hover {
+  background: var(--color-surface);
+}
+
+.seller-item.is-selected {
+  background: var(--color-primary-soft);
+}
+
+.seller-item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* ===== مشخصات فنی: وسط‌چین و دکمه جزئیات بیشتر ===== */
+.specs-section .info-heading {
+  text-align: center;
+}
+
+.specs-section .spec-row {
+  justify-content: center;
+  text-align: center;
+}
+
+.specs-section .spec-row dd {
+  text-align: center;
+}
+
+.specs-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-4);
+}
+
+.details-btn {
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  background: #3DA5F4;
+  color: var(--color-white);
+  font-weight: 500;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.details-btn:hover {
+  background: #2C8FDB;
+  transform: translateY(-1px);
+}
+/* ===== ستون چپ: عکس و زیر آن مشخصات فنی ===== */
+.product-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+/* ===== مشخصات فنی: هم‌عرض صفحه، متن وسط با فاصله از سمت راست ===== */
+.specs-section {
+  margin-top: var(--space-7);
+}
+
+.specs-section .info-heading {
+  text-align: center;
+}
+
+.specs-section .spec-list {
+  width: 100%;
+}
+
+.specs-section .spec-row {
+  justify-content: center;
+  text-align: center;
+  padding-block: 14px;
+  padding-inline-end: var(--space-7);
+}
+
+.specs-section .spec-row dd {
+  text-align: center;
+}
+
+/* ===== دکمه جزئیات بیشتر: بدون کادر، کوچک و آبی، پایین سمت راست ===== */
+.specs-section .specs-footer {
+  justify-content: flex-end;
+  margin-top: var(--space-3);
+}
+
+.details-btn {
+  padding: 4px 2px;
+  background: none;
+  border: none;
+  color: #3DA5F4;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transform: none;
+}
+
+.details-btn:hover {
+  background: none;
+  color: #2C8FDB;
+  transform: none;
+  text-decoration: underline;
+}
+/* ===== مشخصات فنی: بزرگ‌تر، سمت راست، با فاصله بیشتر بین عنوان و مقدار ===== */
+.specs-section {
+  /* فاصله بخش مشخصات از لبه سمت راست (مثلاً 40px). عدد را اینجا تغییر دهید */
+  --specs-offset: 40px;
+  /* فاصله بین عنوان ردیف (مثلاً اتصال) و مقدار آن (مثلاً 2.4GHz) */
+  --specs-gap: 64px;
+
+  margin-top: var(--space-7);
+}
+
+.specs-section > * {
+  margin-inline-start: var(--specs-offset);
+  margin-inline-end: 0;
+}
+
+.specs-section .info-heading {
+  font-size: var(--font-size-xl);
+  text-align: right;
+}
+
+.specs-section .spec-list {
+  border-radius: var(--radius-lg);
+}
+
+.specs-section .spec-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: var(--specs-gap);
+  padding: 16px 24px;
+  text-align: right;
+  font-size: 16px;
+}
+
+.specs-section .spec-row dt,
+.specs-section .spec-row dd {
+  flex: 0 0 auto;
+  margin: 0;
+  text-align: right;
+}
+
+.specs-section .spec-row dt {
+  color: var(--color-text-muted);
+}
+
+.specs-section
+/* ===== مشخصات فنی: کادر وسط صفحه، عنوان جدا و سمت راست، متن‌های داخل کادر وسط‌چین ===== */
+.specs-section {
+  /* عرض کادر مشخصات. عدد را اینجا تغییر دهید */
+  --specs-width: 720px;
+  /* فاصله بین عنوان ردیف (مثلاً اتصال) و مقدار آن (مثلاً 2.4GHz) */
+  --specs-gap: 72px;
+
+  margin-top: var(--space-7);
+}
+
+/* عنوان، کادر و دکمه همگی هم‌عرض و وسط صفحه */
+.specs-section > * {
+  max-width: var(--specs-width);
+  margin-inline: auto;
+}
+
+/* عنوان جدا از کادر و سمت راست */
+.specs-section .info-heading {
+  margin: 0 auto var(--space-4);
+  text-align: right;
+  font-size: var(--font-size-xl);
+}
+
+.specs-section .spec-list {
+  width: 100%;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* متن‌های داخل کادر در وسط، با فاصله بیشتر بین عنوان و مقدار */
+.specs-section .spec-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--specs-gap);
+  padding: 18px 32px;
+  font-size: 16px;
+  text-align: right;
+}
+
+.specs-section .spec-row dt,
+.specs-section .spec-row dd {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.specs-section .spec-row dt {
+  color: var(--color-text-muted);
+}
+
+.specs-section .spec-row dd {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+/* جزئیات بیشتر: زیر کادر، سمت راست، بدون کادر */
+.specs-section .specs-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-3);
+}
+
+.details-btn {
+  padding: 4px 2px;
+  background: none;
+  border: none;
+  color: #3DA5F4;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transform: none;
+}
+
+.details-btn:hover {
+  background: none;
+  color: #2C8FDB;
+  transform: none;
+  text-decoration: underline;
+}
+/* ===== مشخصات فنی: متن‌های داخل کادر به سمت راست و در ستون‌های مرتب ===== */
+.specs-section {
+  /* عرض ستون عنوان (مثلاً اتصال). همه عنوان‌ها هم‌تراز می‌شوند. عدد را اینجا تغییر دهید */
+  --specs-label-width: 180px;
+  /* فاصله بین عنوان و مقدار. عدد را اینجا تغییر دهید */
+  --specs-value-gap: 48px;
+}
+
+.specs-section .spec-row {
+  display: grid;
+  grid-template-columns: var(--specs-label-width) auto;
+  column-gap: var(--specs-value-gap);
+  align-items: center;
+  justify-content: start;
+  /* فاصله از لبه راست کادر. عدد بزرگ‌تر یعنی متن‌ها بیشتر به راست می‌روند */
+  padding: 18px 32px 18px 96px;
+  text-align: right;
+  font-size: 16px;
+}
+
+.specs-section .spec-row dt {
+  margin: 0;
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+.specs-section .spec-row dd {
+  margin: 0;
+  font-weight: 500;
+  color: var(--color-text);
+  text-align: right;
+}
+/* ===== جزئیات بیشتر: سمت راست کادر مشخصات ===== */
+.specs-section .specs-footer {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: var(--space-3);
+}
+/* ===== فاصله بخش مشخصات تا بخش نظرات ===== */
+.specs-section {
+  /* فاصله تا بخش نظرات. عدد را اینجا تغییر دهید (مثلاً 120px) */
+  --specs-bottom-gap: 60px;
+
+  margin-bottom: var(--specs-bottom-gap);
+}
+/* ===== نظرات کاربران: کادر شیشه‌ای شفاف با ترکیب سرمه‌ای و سفید ===== */
+.reviews-box {
+  position: relative;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.18), transparent 40%),
+    linear-gradient(135deg, rgba(20, 33, 61, 0.88) 0%, rgba(43, 63, 107, 0.72) 100%);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 20px 50px rgba(20, 33, 61, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.reviews-head {
+  border-bottom-color: rgba(255, 255, 255, 0.18);
+}
+
+.reviews-head h2 {
+  color: var(--color-white);
+}
+
+.reviews-head p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.reviews-score strong {
+  color: var(--color-white);
+}
+
+/* هر نظر: شیشه‌ای کم‌رنگ با حاشیه سفید ملایم */
+.review-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.review-card:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.review-name-row strong {
+  color: var(--color-white);
+}
+
+.review-text {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.review-date {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.review-avatar {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.review-tag.is-buyer {
+  background: rgba(46, 125, 91, 0.9);
+  color: var(--color-white);
+}
+
+.review-tag.is-viewer {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--color-white);
+}
+
+.star {
+  stroke: rgba(255, 255, 255, 0.45);
+}
+
+.star.is-on {
+  fill: #E0A526;
+  stroke: #E0A526;
+}
+/* ===== محصولات مشابه: کادر شیشه‌ای با شکل نامنظم و لبه‌های محو ===== */
+.similar-section {
+  margin-top: var(--space-7);
+}
+
+.similar-box {
+  position: relative;
+  isolation: isolate;
+  padding: var(--space-6) var(--space-6) var(--space-7);
+  /* گوشه‌های هر ضلع اندازه متفاوت دارند تا شکل نامنظم شود */
+  border-radius: 46px 14px 52px 18px / 22px 48px 18px 44px;
+}
+
+/* لایه شیشه‌ای: پس‌زمینه، حاشیه و محو شدن لبه‌ها به سمت صفحه */
+.similar-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background: linear-gradient(
+    160deg,
+    rgba(20, 33, 61, 0.85) 0%,
+    rgba(43, 63, 107, 0.55) 55%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 24px 60px rgba(20, 33, 61, 0.22);
+  -webkit-mask-image: radial-gradient(ellipse 85% 90% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 90% at 50% 50%, #000 62%, transparent 100%);
+}
+
+/* یک لکه نور نرم در گوشه بالا برای حس شیشه */
+.similar-box::after {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  top: -150px;
+  inset-inline-start: -110px;
+  z-index: -1;
+  border-radius: 58% 42% 63% 37% / 45% 55% 45% 55%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+/* محتوای کادر روی لایه‌های پس‌زمینه قرار می‌گیرد */
+.similar-box > * {
+  position: relative;
+  z-index: 1;
+}
+
+.similar-box h2 {
+  color: var(--color-white);
+}
+
+.similar-box .section-title p {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+@media (max-width: 768px) {
+  .similar-box {
+    padding: var(--space-4) var(--space-4) var(--space-5);
+    border-radius: 30px 12px 34px 14px / 16px 30px 14px 28px;
+  }
+
+  .similar-box::after {
+    width: 260px;
+    height: 260px;
+    top: -110px;
+  }
+}
+/* ===== محصولات مشابه: سمت راست صاف، سمت چپ خمیده، شیشه‌ای و تقریباً هم‌رنگ با صفحه ===== */
+.similar-box {
+  /* راست صاف (۰)، چپ خمیده. ترتیب: بالا-چپ، بالا-راست، پایین-راست، پایین-چپ */
+  border-radius: 0 0 0 52px / 0 0 0 44px;
+  padding: var(--space-6) var(--space-6) var(--space-7) var(--space-7);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* پس‌زمینه بسیار کم‌رنگ و شیشه‌ای */
+.similar-box::before {
+  background: linear-gradient(
+    160deg,
+    rgba(20, 33, 61, 0.05) 0%,
+    rgba(43, 63, 107, 0.03) 60%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border: 1px solid rgba(20, 33, 61, 0.06);
+  box-shadow: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* لکه نور بسیار ملایم */
+.similar-box::after {
+  opacity: 0.25;
+}
+
+@media (max-width: 768px) {
+  .similar-box {
+    border-radius: 30px 0 0 34px / 16px 0 0 28px;
+    padding: var(--space-4) var(--space-4) var(--space-5) var(--space-5);
+  }
+}
+/* ===== هم‌ترازی عکس و ستون اطلاعات در دسکتاپ ===== */
+.product-detail {
+  align-items: stretch;
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+}
+
+/* عکس به اندازه ستون اطلاعات کشیده می‌شود، اما حداقل مربع است */
+.product-gallery {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-gallery::before {
+  content: "";
+  display: block;
+  padding-top: 100%;
+}
+
+.product-gallery .product-image {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+/* ===== باکس NEXORA Prime ===== */
+.seller-box {
+  margin-bottom: var(--space-5);
+}
+
+.prime-box {
+  /* باکس به پایین ستون می‌چسبد تا با پایین عکس هم‌تراز شود */
+  margin-top: auto;
+  padding: var(--space-5);
+  border-radius: 22px;
+  color: var(--color-white);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(224, 165, 38, 0.18), transparent 45%),
+    linear-gradient(135deg, #14213D 0%, #2B3F6B 100%);
+  border: 1px solid rgba(224, 165, 38, 0.45);
+  box-shadow: 0 16px 40px rgba(20, 33, 61, 0.25);
+}
+
+.prime-head {
+  margin-bottom: var(--space-4);
+}
+
+.prime-logo {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.prime-logo em {
+  font-style: normal;
+  color: #E0A526;
+}
+
+.prime-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.prime-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.07);
+  font-size: var(--font-size-sm);
+}
+
+.prime-feature strong {
+  font-weight: 500;
+}
+
+.prime-feature span:last-child {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+}
+
+.prime-icon {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(224, 165, 38, 0.6);
+  color: #E0A526;
+}
+
+.prime-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* ===== گوشی: ستون‌ها یکی می‌شوند و عکس مربع می‌ماند ===== */
+@media (max-width: 900px) {
+  .product-gallery::before {
+    display: none;
+  }
+
+  .product-gallery .product-image {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .prime-box {
+    padding: var(--space-4);
+  }
+
+  .prime-feature {
+    padding: var(--space-2);
+  }
+}
+/* ===== فروشندگان: باز و بسته شدن نرم، و حذف فوری باکس Prime هنگام باز بودن ===== */
+.seller-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.45s ease, opacity 0.35s ease;
+}
+
+.seller-box.is-open .seller-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.seller-panel > .seller-list {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.seller-box.is-open .chevron {
+  transform: rotate(180deg);
+}
+
+/* باکس Prime بدون انیمیشن حذف می‌شود، انگار اصلاً وجود نداشته */
+.seller-box.is-open + .prime-box {
+  display: none;
+}
+/* ===== بخش بالایی صفحه محصول: کادر شیشه‌ای ساده با سایه ملایم ===== */
+.product-detail {
+  padding: var(--space-6);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 20px 50px rgba(20, 33, 61, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 768px) {
+  .product-detail {
+    padding: var(--space-4);
+    border-radius: 22px;
+  }
+}
+/* ===== فروشندگان: لایه‌ی روی صفحه بدون تغییر ارتفاع کادر، و Prime بدون جابه‌جایی ===== */
+.seller-box {
+  position: relative;
+  overflow: visible;
+}
+
+/* لیست فروشندگان به‌صورت لایه‌ی شناور باز می‌شود */
+.seller-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline: 0;
+  z-index: 30;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 20px 50px rgba(20, 33, 61, 0.18);
+}
+
+.seller-box.is-open .seller-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s;
+}
+
+.seller-panel > .seller-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: none;
+}
+
+.seller-box.is-open .chevron {
+  transform: rotate(180deg);
+}
+
+/* Prime ناپدید می‌شود، اما فضایش باقی می‌ماند تا کادر ثابت بماند */
+.seller-box.is-open ~ .prime-box {
+  visibility: hidden;
+  opacity: 0;
+}
+/* ===== زوم دایره‌ای روی عکس محصول (دسکتاپ) ===== */
+.product-gallery .zoom-toggle {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.product-gallery .zoom-toggle:hover {
+  background: var(--color-white);
+  transform: none;
+}
+
+.product-gallery .zoom-toggle[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+.product-gallery .zoom-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.zoom-lens {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  z-index: 4;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 12px 30px rgba(20, 33, 61, 0.25);
+  background-color: var(--color-white);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.zoom-lens.is-visible {
+  opacity: 1;
+}
+
+.zoom-on .product-image,
+.zoom-on .product-image img {
+  cursor: crosshair;
+}
+/* ===== نظرات: نمایش یک نظر و دکمه «بیشتر» ===== */
+.reviews-more[hidden] {
+  display: none;
+}
+
+.reviews-more {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.reviews-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-5);
+}
+
+.reviews-more-btn {
+  min-width: 140px;
+  padding: 10px 28px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: var(--color-white);
+  font-weight: 500;
+  transition: background var(--transition-fast);
+}
+
+.reviews-more-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
