@@ -1,0 +1,73 @@
+/* ===== بنر بزرگ در گوشی (کمتر از ۷۶۸ پیکسل) ===== */
+@media (max-width: 768px) {
+  .hero-full {
+    height: 440px;
+    border-radius: 22px;
+  }
+
+  /* گرادینت از پایین تیره‌تر تا دکمه خوانا باشد */
+  .hero-full .hero-media::after {
+    background: linear-gradient(
+      to top,
+      rgba(20, 33, 61, 0.85) 0%,
+      rgba(20, 33, 61, 0.3) 40%,
+      rgba(20, 33, 61, 0.05) 100%
+    );
+  }
+
+  /* متن بنر در گوشی نمایش داده نمی‌شود */
+  .hero-full .hero-text {
+    display: none;
+  }
+
+  /* دکمه ثابت در پایین سمت چپ */
+  .hero-full .hero-content {
+    top: auto;
+    bottom: 0;
+    inset-inline: 0;
+    max-width: none;
+    transform: none;
+    padding: 0 18px 50px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+
+  /* دکمه شفاف با حاشیه سفید */
+  .hero-full .hero-cta.btn {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 0 18px;
+    font-size: 13px;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-white);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: none;
+  }
+
+  .hero-full .hero-cta.btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: none;
+  }
+
+  /* فلش‌های کناری: شفاف و محو داخل عکس */
+  .hero .hero-arrow {
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 12px;
+    box-shadow: none;
+    opacity: 0.55;
+  }
+
+  .hero .hero-arrow:hover {
+    background: rgba(255, 255, 255, 0.12);
+    opacity: 0.95;
+    transform: translateY(-50%);
+  }
+}

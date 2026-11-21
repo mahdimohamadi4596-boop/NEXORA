@@ -1,0 +1,22 @@
+{
+  "promotions": [
+    {
+      "id": 1,
+      "tag": "تخفیف ویژه",
+      "title": "تخفیف روی کیبوردهای منتخب",
+      "subtitle": "کیبوردهای مکانیکی و بی‌سیم با قیمت ویژه",
+      "href": "#/category/keyboard",
+      "image": "assets/images/banners/promo-01.jpg",
+      "image_name": "promo-01.jpg"
+    },
+    {
+      "id": 2,
+      "tag": "پیشنهاد ویژه",
+      "title": "ماوس و پدموس برای میز کار",
+      "subtitle": "ترکیب کامل برای کار و بازی",
+      "href": "#/category/mouse",
+      "image": "assets/images/banners/promo-02.jpg",
+      "image_name": "promo-02.jpg"
+    }
+  ]
+}

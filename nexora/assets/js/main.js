@@ -1,12 +1,22 @@
 // نقطه ورود اصلی NEXORA
-import { registerRoute, startRouter } from "./core/router.js";
+import { registerRoute, startRouter, navigate } from "./core/router.js";
+import { loadCatalog } from "./core/data.js";
 import { renderHome } from "./pages/home.js";
 import { renderProducts } from "./pages/products.js";
 import { renderCategories } from "./pages/categories.js";
 import { renderCategory } from "./pages/category.js";
+import { renderSearch } from "./pages/search.js";
 import { renderNotFound } from "./pages/not-found.js";
+import { footerMarkup } from "./components/footer.js";
+import { bottomNavMarkup, activeNavKey } from "./components/bottom-nav.js";
 
 const SITE_NAME = "NEXORA";
+
+const SEARCH_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`;
+
+function currentPath() {
+  return window.location.hash.replace(/^#/, "") || "/";
+}
 
 function renderHeader() {
   const mount = document.getElementById("site-header");
@@ -22,38 +32,68 @@ function renderHeader() {
           <a href="#/categories">دسته‌بندی‌ها</a>
           <a href="#/cart">سبد خرید</a>
           <a href="#/account">حساب کاربری</a>
-          <a href="#/products">جستجو</a>
         </nav>
         <a href="#/account" class="header-auth">ثبت‌نام کنید / وارد شوید</a>
       </div>
+      <div class="header-search-row">
+        <form class="header-search" role="search">
+          <input type="search" name="q" placeholder="جستجوی محصول، برند یا دسته..."
+                 aria-label="جستجو" autocomplete="off">
+          <button type="submit" class="header-search-btn" aria-label="جستجو">${SEARCH_ICON}</button>
+        </form>
+      </div>
     </header>
   `;
+
+  mount.querySelector(".header-search").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const term = event.currentTarget.elements.q.value.trim();
+    if (term) navigate(`/search/${encodeURIComponent(term)}`);
+  });
 }
 
-function renderFooter() {
+function renderBottomNav() {
+  const mount = document.getElementById("mobile-nav");
+  if (!mount) return;
+
+  mount.innerHTML = bottomNavMarkup();
+  updateActiveNav();
+}
+
+function updateActiveNav() {
+  const key = activeNavKey(currentPath());
+  document.querySelectorAll(".bottom-nav-item").forEach((item) => {
+    item.classList.toggle("is-active", item.dataset.key === key);
+  });
+}
+
+async function renderFooter() {
   const mount = document.getElementById("site-footer");
   if (!mount) return;
 
-  mount.innerHTML = `
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-logo">${SITE_NAME}</div>
-        <p>فروشگاه نمایشی لوازم جانبی کامپیوتر</p>
-      </div>
-    </footer>
-  `;
+  let categories = [];
+  try {
+    ({ categories } = await loadCatalog());
+  } catch (error) {
+    categories = [];
+  }
+
+  mount.innerHTML = footerMarkup(categories);
 }
 
 function init() {
   renderHeader();
+  renderBottomNav();
   renderFooter();
 
   registerRoute("/", renderHome);
   registerRoute("/products", renderProducts);
   registerRoute("/categories", renderCategories);
   registerRoute("/category/:slug", renderCategory);
+  registerRoute("/search/:term", renderSearch);
   registerRoute("*", renderNotFound);
 
+  window.addEventListener("hashchange", updateActiveNav);
   startRouter();
 }
 

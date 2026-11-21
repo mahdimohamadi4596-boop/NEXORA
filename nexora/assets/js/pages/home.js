@@ -1,11 +1,18 @@
-// صفحه خانه: Hero، اسلایدر دسته‌بندی‌ها و محصولات منتخب
-import { loadBanners, loadCatalog } from "../core/data.js";
+// صفحه خانه: Hero، دسته‌بندی‌ها، بخش‌های محصولات و مزایا
+import { loadBanners, loadCatalog, loadPromotions } from "../core/data.js";
 import { setView } from "../core/router.js";
-import { productCard } from "../components/product-card.js";
 import { categorySlider } from "../components/category-grid.js";
 import { initCategorySlider } from "../components/category-slider.js";
 import { heroMarkup, initHero } from "../components/hero.js";
-import { button, errorBox, loadingBox, sectionTitle } from "../components/ui.js";
+import { initPromoSlider } from "../components/promo-slider.js";
+import {
+  bestSellersSection,
+  newArrivalsSection,
+  featuredSection,
+  promoSection,
+} from "../components/home-sections.js";
+import { featuresSection } from "../components/features.js";
+import { errorBox, loadingBox } from "../components/ui.js";
 
 const HERO_VARIANTS = ["full", "split"];
 
@@ -19,9 +26,10 @@ export async function renderHome() {
   setView(loadingBox());
 
   try {
-    const [{ products, categories, labels }, banners] = await Promise.all([
+    const [{ products, categories, labels }, banners, promotions] = await Promise.all([
       loadCatalog(),
       loadBanners(),
+      loadPromotions(),
     ]);
 
     setView(`
@@ -31,15 +39,11 @@ export async function renderHome() {
         ${categorySlider(categories, { title: "دسته‌بندی‌ها" })}
       </section>
 
-      <section class="page-section home-products">
-        ${sectionTitle("محصولات منتخب")}
-        <div class="product-grid">
-          ${products.slice(0, 8).map((product) => productCard(product, labels[product.category])).join("")}
-        </div>
-        <div class="section-actions">
-          ${button({ label: "مشاهده همه محصولات", href: "#/products", variant: "outline" })}
-        </div>
-      </section>
+      ${bestSellersSection(products, labels)}
+      ${newArrivalsSection(products, labels)}
+      ${featuredSection(products, labels)}
+      ${promoSection(promotions)}
+      ${featuresSection()}
     `);
 
     const hero = document.querySelector(".hero");
@@ -47,6 +51,9 @@ export async function renderHome() {
 
     const slider = document.querySelector(".category-slider");
     if (slider) initCategorySlider(slider);
+
+    const promo = document.querySelector(".box-promo");
+    if (promo) initPromoSlider(promo);
   } catch (error) {
     setView(errorBox(error.message));
   }

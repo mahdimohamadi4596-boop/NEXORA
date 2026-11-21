@@ -228,3 +228,8 @@
     padding: 10px 20px;
   }
 }
+
+/* وقتی عکس محصول بارگذاری شد، Placeholder و برچسب دسته پنهان می‌شود */
+.product-image.has-image .product-placeholder {
+  display: none;
+}

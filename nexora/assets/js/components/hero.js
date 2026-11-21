@@ -2,7 +2,7 @@
 // variant: "full" (تصویر تمام‌عرض) یا "split" (متن و تصویر کنار هم)
 import { escapeHtml } from "../core/utils.js";
 
-const INTERVAL_MS = 4000;
+const INTERVAL_MS = 3000;
 
 export function heroMarkup(banners, variant = "full") {
   const slides = banners
@@ -14,9 +14,11 @@ export function heroMarkup(banners, variant = "full") {
                  loading="${index === 0 ? "eager" : "lazy"}" onerror="this.remove()">
           </div>
           <div class="hero-content">
-            <h1 class="hero-title">${escapeHtml(banner.title)}</h1>
-            <p class="hero-subtitle">${escapeHtml(banner.subtitle)}</p>
-            <a href="${escapeHtml(banner.cta_href)}" class="btn btn-primary btn-md">${escapeHtml(banner.cta_label)}</a>
+            <div class="hero-text">
+              <h1 class="hero-title">${escapeHtml(banner.title)}</h1>
+              <p class="hero-subtitle">${escapeHtml(banner.subtitle)}</p>
+            </div>
+            <a href="${escapeHtml(banner.cta_href)}" class="btn btn-primary btn-md hero-cta">${escapeHtml(banner.cta_label)}</a>
           </div>
         </article>
       `
@@ -54,12 +56,15 @@ export function initHero(root) {
     dots.forEach((dot, i) => dot.classList.toggle("is-active", i === current));
   };
 
-  const stop = () => clearInterval(timer);
+  const stop = () => {
+    clearInterval(timer);
+    timer = null;
+  };
 
   const start = () => {
     stop();
     timer = setInterval(() => {
-      // اگر صفحه عوض شده باشد، تایمر را متوقف کن
+      // اگر صفحه عوض شده باشد، تایمر متوقف می‌شود
       if (!root.isConnected) return stop();
       show(current + 1);
     }, INTERVAL_MS);

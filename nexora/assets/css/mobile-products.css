@@ -1,0 +1,141 @@
+/* ===== پرفروش‌ترین‌ها در گوشی: نمایش ۲ محصول و ورق زدن با انگشت ===== */
+@media (max-width: 768px) {
+  .ranked-grid.product-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: var(--space-3);
+    /* کشیدن ردیف تا لبه کادر، بدون جدا شدن از فاصله داخلی */
+    margin-inline: calc(var(--space-4) * -1);
+    padding-inline: var(--space-4);
+    scroll-padding-inline: var(--space-4);
+    padding-bottom: var(--space-2);
+  }
+
+  .ranked-grid.product-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ranked-grid.product-grid > .product-card {
+    flex: 0 0 46%;
+    scroll-snap-align: start;
+  }
+}
+/* ===== جدیدترین ورودی‌ها در گوشی: همان رفتار پرفروش‌ها ===== */
+@media (max-width: 768px) {
+  .box-new .product-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: var(--space-3);
+    margin-inline: calc(var(--space-4) * -1);
+    padding-inline: var(--space-4);
+    scroll-padding-inline: var(--space-4);
+    padding-bottom: var(--space-2);
+  }
+
+  .box-new .product-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .box-new .product-grid > .product-card {
+    flex: 0 0 46%;
+    scroll-snap-align: start;
+  }
+}
+/* ===== پیشنهادهای ویژه در گوشی: همان رفتار بخش‌های دیگر ===== */
+@media (max-width: 768px) {
+  .box-featured .featured-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: var(--space-3);
+    margin-inline: calc(var(--space-4) * -1);
+    padding-inline: var(--space-4);
+    scroll-padding-inline: var(--space-4);
+    padding-bottom: var(--space-2);
+  }
+
+  .box-featured .featured-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .box-featured .featured-grid > .featured-card {
+    flex: 0 0 46%;
+    scroll-snap-align: start;
+  }
+
+  /* کارت اول هم اندازه بقیه باشد تا ردیف یکنواخت بماند */
+  .box-featured .featured-grid > .featured-card:first-child {
+    grid-column: auto;
+  }
+}
+/* ===== تخفیف‌های ویژه در گوشی: یک کارت در هر لحظه با فاصله و جابه‌جایی خودکار ===== */
+@media (max-width: 768px) {
+  .box-promo .promo-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: var(--space-4);
+    margin-inline: calc(var(--space-4) * -1);
+    padding-inline: var(--space-4);
+    scroll-padding-inline: var(--space-4);
+  }
+
+  .box-promo .promo-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* عرض کارت کمی کمتر از کل ردیف است تا کارت بعدی از لبه دیده شود و فاصله واضح باشد */
+  .box-promo .promo-card {
+    flex: 0 0 calc(100% - var(--space-5));
+    min-height: 260px;
+    scroll-snap-align: start;
+  }
+
+  .box-promo .promo-content {
+    min-height: 260px;
+  }
+}
+/* ===== چهار کارت مزایا در گوشی: کوچک و کنار هم در یک ردیف ===== */
+@media (max-width: 768px) {
+  .box-features .features-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .box-features .feature-item {
+    padding: 14px 6px;
+    border-radius: 14px;
+  }
+
+  .box-features .feature-icon {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 8px;
+  }
+
+  .box-features .feature-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .box-features .feature-item h3 {
+    margin-bottom: 4px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .box-features .feature-item p {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+}
