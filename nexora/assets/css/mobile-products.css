@@ -76,35 +76,31 @@
     grid-column: auto;
   }
 }
-/* ===== تخفیف‌های ویژه در گوشی: یک کارت در هر لحظه با فاصله و جابه‌جایی خودکار ===== */
+
+/* ===== تخفیف‌های ویژه در گوشی: بدون اسکرول، با transform ===== */
 @media (max-width: 768px) {
   .box-promo .promo-grid {
     display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    overflow: hidden;
     gap: var(--space-4);
     margin-inline: calc(var(--space-4) * -1);
     padding-inline: var(--space-4);
-    scroll-padding-inline: var(--space-4);
+    /* حرکت افقی انگشت را به JavaScript می‌سپارد، حرکت عمودی صفحه عادی می‌ماند */
+    touch-action: pan-y;
   }
 
-  .box-promo .promo-grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  /* عرض کارت کمی کمتر از کل ردیف است تا کارت بعدی از لبه دیده شود و فاصله واضح باشد */
   .box-promo .promo-card {
     flex: 0 0 calc(100% - var(--space-5));
     min-height: 260px;
-    scroll-snap-align: start;
+    transition: transform var(--transition-base);
+    will-change: transform;
   }
 
   .box-promo .promo-content {
     min-height: 260px;
   }
 }
+
 /* ===== چهار کارت مزایا در گوشی: کوچک و کنار هم در یک ردیف ===== */
 @media (max-width: 768px) {
   .box-features .features-grid {

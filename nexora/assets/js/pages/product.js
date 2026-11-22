@@ -359,12 +359,52 @@ function bindPurchase(product) {
   addBtn.addEventListener("click", () => {
     addToCart(product.id, qty, max);
     addBtn.textContent = "به سبد اضافه شد";
+    addBtn.classList.add("is-added");
     setTimeout(() => {
       addBtn.textContent = "افزودن به سبد خرید";
+      addBtn.classList.remove("is-added");
     }, 1500);
   });
 
   refresh();
+}
+
+// نمودار ارزش خرید: امتیاز = تعداد مشخصات فنی ÷ قیمت، نسبت به بهترین امتیاز در این گروه
+function specCount(product) {
+  return Object.values(product.specifications).filter((value) => value !== "-" && value !== "").length;
+}
+
+function valueChartMarkup(product, products) {
+  // ۵ محصول هم‌دسته با نزدیک‌ترین قیمت
+  const peers = products
+    .filter((item) => item.category === product.category && item.id !== product.id)
+    .sort((a, b) => Math.abs(a.price - product.price) - Math.abs(b.price - product.price))
+    .slice(0, 5);
+
+  const group = [product, ...peers];
+  const raw = group.map((item) => (specCount(item) / item.price) * 1e6);
+  const max = Math.max(...raw);
+
+  const rows = group
+    .map((item, index) => {
+      const percent = Math.round((raw[index] / max) * 100);
+      return `
+        <div class="value-row ${index === 0 ? "is-current" : ""}">
+          <span class="value-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+          <div class="value-track"><span class="value-bar" style="width: ${percent}%"></span></div>
+          <span class="value-score">${formatNumber(percent)}٪</span>
+        </div>
+      `;
+    })
+    .join("");
+
+  return `
+    <section class="value-section">
+      <h3 class="info-heading">ارزش خرید در مقایسه با مشابه‌ها</h3>
+      <div class="value-chart">${rows}</div>
+      <p class="value-note">امتیاز بر اساس تعداد مشخصات فنی به ازای قیمت محاسبه شده است.</p>
+    </section>
+  `;
 }
 
 function bindReviewsMore() {
@@ -446,6 +486,7 @@ export async function renderProduct({ id }) {
       </section>
 
       ${specsMarkup(product.specifications)}
+      ${valueChartMarkup(product, products)}
 
       ${similar.length ? `
         <section class="page-section similar-section">

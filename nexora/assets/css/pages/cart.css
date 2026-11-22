@@ -1,0 +1,375 @@
+/* ===== صفحه سبد خرید ===== */
+.cart-title {
+  font-size: var(--font-size-2xl);
+  color: var(--color-primary);
+  margin-bottom: var(--space-5);
+}
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: var(--space-5);
+  align-items: stretch;
+}
+
+/* ستون راست: محصولات و خلاصه سفارش با عرض یکسان */
+.cart-main {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* کادر عمودی سمت چپ؛ عرض ۲۴۰ پیکسل و بعداً پر می‌شود */
+.cart-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow: hidden;
+  border-radius: 22px;
+  background: transparent;
+}
+
+.cart-promo-video {
+  display: block;
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+/* باکس Prime شیشه‌ای با ترکیب سرمه‌ای و آبی آسمانی */
+.cart-prime {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+  border-radius: 22px;
+  color: var(--color-white);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(125, 200, 245, 0.28), transparent 50%),
+    linear-gradient(145deg, rgba(20, 33, 61, 0.94) 0%, rgba(43, 63, 107, 0.8) 100%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(125, 200, 245, 0.45);
+  box-shadow: 0 16px 40px rgba(20, 33, 61, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.cart-prime-head {
+  margin-bottom: var(--space-4);
+}
+
+.cart-prime-logo {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+}
+
+.cart-prime-logo em {
+  font-style: normal;
+  color: #7DC8F5;
+}
+
+.cart-prime-list {
+  flex: 1;
+  list-style: none;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--space-3);
+}
+
+.cart-prime-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cart-prime-list strong {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.cart-prime-list span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cart-prime-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(125, 200, 245, 0.7);
+  color: #7DC8F5;
+}
+
+.cart-prime-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cart-items {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* ===== ردیف محصول ===== */
+.cart-line {
+  display: grid;
+  grid-template-columns: 130px 1fr auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.cart-line.is-unavailable {
+  opacity: 0.6;
+}
+
+.cart-thumb {
+  width: 130px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.cart-cat {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.cart-info h3 {
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  line-height: 1.6;
+  margin-block: 4px 6px;
+}
+
+.cart-unit {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.cart-info .badge {
+  margin-top: 6px;
+}
+
+.cart-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.cart-line-total {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.cart-remove {
+  padding: 4px 8px;
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+}
+
+.cart-remove:hover {
+  text-decoration: underline;
+}
+
+/* ===== خلاصه سفارش ===== */
+.cart-summary {
+  position: static;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding: var(--space-5);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #14213D 0%, #2B3F6B 100%);
+  color: var(--color-white);
+  box-shadow: var(--shadow-lg);
+}
+
+.cart-summary h2 {
+  color: var(--color-white);
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-4);
+}
+
+.summary-rows {
+  display: grid;
+  gap: var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+.summary-rows > div {
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.summary-rows strong {
+  color: var(--color-white);
+  font-weight: 500;
+}
+
+.summary-rows .is-discount strong {
+  color: #7FD1A8;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-block: var(--space-4);
+  padding-block: var(--space-4);
+  border-block: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.summary-total strong {
+  font-size: var(--font-size-lg);
+}
+
+/* ===== کد تخفیف ===== */
+.promo-box label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.promo-row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.promo-input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+  outline: none;
+}
+
+.promo-input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.promo-input:focus {
+  border-color: #E0A526;
+}
+
+.promo-apply {
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+.promo-msg {
+  min-height: 1.6em;
+  margin-top: var(--space-2);
+  font-size: 12px;
+}
+
+.promo-msg.is-success {
+  color: #7FD1A8;
+}
+
+.promo-msg.is-error {
+  color: #FFB4A8;
+}
+
+.checkout-btn {
+  width: 100%;
+  margin-top: var(--space-5);
+  background: var(--color-white);
+  color: var(--color-primary);
+}
+
+.checkout-btn:hover {
+  background: var(--color-primary-soft);
+}
+
+/* ===== سبد خالی ===== */
+.cart-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-7) var(--space-4);
+  text-align: center;
+}
+
+.cart-empty h1 {
+  font-size: var(--font-size-xl);
+  color: var(--color-primary);
+}
+
+.cart-empty p {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-sidebar {
+    display: none;
+  }
+
+  .cart-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .cart-line {
+    grid-template-columns: 72px 1fr;
+  }
+
+  .cart-thumb {
+    width: 72px;
+  }
+
+  .cart-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+/* ===== بخش پیشنهادی سبد: فاصله بالا و کادر شیشه‌ای شفاف ===== */
+.cart-suggest {
+  margin-top: var(--space-7);
+}
+
+.cart-suggest-box {
+  padding: var(--space-6);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 16px 40px rgba(20, 33, 61, 0.08);
+}
+
+@media (max-width: 600px) {
+  .cart-suggest-box {
+    padding: var(--space-4);
+    border-radius: 20px;
+  }
+}

@@ -7,6 +7,7 @@ import { renderCategories } from "./pages/categories.js";
 import { renderCategory } from "./pages/category.js";
 import { renderSearch } from "./pages/search.js";
 import { renderProduct } from "./pages/product.js";
+import { renderCart } from "./pages/cart.js";
 import { updateCartBadge } from "./core/cart.js";
 import { renderNotFound } from "./pages/not-found.js";
 import { footerMarkup } from "./components/footer.js";
@@ -95,6 +96,7 @@ function init() {
   registerRoute("/category/:slug", renderCategory);
   registerRoute("/search/:term", renderSearch);
   registerRoute("/product/:id", renderProduct);
+  registerRoute("/cart", renderCart);
   registerRoute("*", renderNotFound);
 
   window.addEventListener("hashchange", updateActiveNav);
