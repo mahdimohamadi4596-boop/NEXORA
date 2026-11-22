@@ -1,6 +1,5 @@
 // لایه داده: خواندن فایل‌های JSON یک‌بار و نگهداری در کش
-// در روزهای بعد، این لایه با API بک‌اند جایگزین می‌شود.
-
+// امتیاز میانگین نظرات به هر محصول اضافه می‌شود تا کارت‌ها بتوانند آن را نشان دهند.
 const PRODUCTS_URL = "data/products.json";
 const BANNERS_URL = "data/banners.json";
 const PROMOTIONS_URL = "data/promotions.json";
@@ -9,6 +8,7 @@ const REVIEWS_URL = "data/reviews.json";
 let productsCache = null;
 let bannersCache = null;
 let promotionsCache = null;
+let reviewsCache = null;
 
 async function fetchJson(url) {
   const response = await fetch(url);
@@ -25,14 +25,34 @@ export async function loadData() {
   return productsCache;
 }
 
+export async function loadReviews() {
+  if (!reviewsCache) {
+    const data = await fetchJson(REVIEWS_URL);
+    reviewsCache = data.reviews;
+  }
+  return reviewsCache;
+}
+
 export async function loadCatalog() {
   const data = await loadData();
+  const reviews = await loadReviews();
+
   const labels = Object.fromEntries(
     data.categories.map((category) => [category.slug, category.label])
   );
 
+  const rating = reviews.length
+    ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length
+    : 0;
+
+  const products = data.products.map((product) => ({
+    ...product,
+    rating,
+    reviewCount: reviews.length,
+  }));
+
   return {
-    products: data.products,
+    products,
     categories: data.categories,
     labels,
   };
@@ -44,11 +64,6 @@ export async function loadBanners() {
     bannersCache = data.banners;
   }
   return bannersCache;
-}
-
-export async function loadReviews() {
-  const data = await fetchJson(REVIEWS_URL);
-  return data.reviews;
 }
 
 export async function loadPromotions() {

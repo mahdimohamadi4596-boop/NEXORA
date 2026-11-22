@@ -5,7 +5,7 @@ import { escapeHtml, formatNumber, formatPrice } from "../core/utils.js";
 import { getCart, setQuantity, removeFromCart, updateCartBadge } from "../core/cart.js";
 import { productImage } from "../components/image.js";
 import { productCard } from "../components/product-card.js";
-import { button, errorBox, loadingBox, sectionTitle } from "../components/ui.js";
+import { button, errorBox, sectionTitle, skeletonCart } from "../components/ui.js";
 
 const SHIPPING_COST = 45000;
 const PROMO_CODE = "NEXORA10";
@@ -15,7 +15,7 @@ let catalog = null;
 let promo = { applied: false, code: "", type: "", text: "" };
 
 export async function renderCart() {
-  setView(loadingBox());
+  setView(skeletonCart());
 
   try {
     catalog = await loadCatalog();

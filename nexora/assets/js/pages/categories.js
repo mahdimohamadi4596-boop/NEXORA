@@ -2,10 +2,10 @@
 import { loadCatalog } from "../core/data.js";
 import { setView } from "../core/router.js";
 import { categoryGrid } from "../components/category-grid.js";
-import { errorBox, loadingBox } from "../components/ui.js";
+import { errorBox, skeletonCategories } from "../components/ui.js";
 
 export async function renderCategories() {
-  setView(loadingBox());
+  setView(skeletonCategories());
 
   try {
     const { categories } = await loadCatalog();

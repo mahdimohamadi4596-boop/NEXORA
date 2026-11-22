@@ -5,7 +5,7 @@ import { escapeHtml, formatNumber, formatPrice } from "../core/utils.js";
 import { addToCart } from "../core/cart.js";
 import { productCard } from "../components/product-card.js";
 import { productImage } from "../components/image.js";
-import { badge, errorBox, loadingBox, sectionTitle } from "../components/ui.js";
+import { badge, errorBox, sectionTitle, skeletonProduct } from "../components/ui.js";
 import { renderNotFound } from "./not-found.js";
 
 // نام فارسی کلیدهای مشخصات (کلیدهای ناشناخته همان نام انگلیسی را نشان می‌دهند)
@@ -418,7 +418,7 @@ function bindReviewsMore() {
   });
 }
 export async function renderProduct({ id }) {
-  setView(loadingBox());
+  setView(skeletonProduct());
 
   try {
     const [{ products, labels }, reviews] = await Promise.all([

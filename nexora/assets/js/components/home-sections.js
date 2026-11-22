@@ -1,6 +1,6 @@
 // بخش‌های صفحه خانه: هر بخش داخل کادر مخصوص خود با دکمه «مشاهده همه»
 import { escapeHtml, formatNumber, formatPrice } from "../core/utils.js";
-import { productCard } from "./product-card.js";
+import { productCard, cardFoot } from "./product-card.js";
 import { productImage } from "./image.js";
 
 const ITEM_COUNT = 5;
@@ -76,9 +76,7 @@ function featuredCard(product, label) {
         <div class="product-card-body">
           <p class="product-category">${escapeHtml(label)}</p>
           <h3 class="product-name">${escapeHtml(product.name)}</h3>
-          <div class="product-meta">
-            <span class="product-price">${formatPrice(product.price)}</span>
-          </div>
+          ${cardFoot(product)}
           ${oldPrice ? `<p class="old-price">${formatPrice(oldPrice)}</p>` : ""}
         </div>
       </a>

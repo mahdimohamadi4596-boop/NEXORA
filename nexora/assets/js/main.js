@@ -8,6 +8,7 @@ import { renderCategory } from "./pages/category.js";
 import { renderSearch } from "./pages/search.js";
 import { renderProduct } from "./pages/product.js";
 import { renderCart } from "./pages/cart.js";
+import { initCompare } from "./components/compare.js";
 import { updateCartBadge } from "./core/cart.js";
 import { renderNotFound } from "./pages/not-found.js";
 import { footerMarkup } from "./components/footer.js";
@@ -88,6 +89,7 @@ function init() {
   renderHeader();
   updateCartBadge();
   renderBottomNav();
+  initCompare();
   renderFooter();
 
   registerRoute("/", renderHome);

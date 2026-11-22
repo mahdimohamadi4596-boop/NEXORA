@@ -10,6 +10,7 @@ function categoryItems(categories) {
            title="${escapeHtml(category.label)}">
           <span class="category-icon">${categoryIcon(category.slug)}</span>
           <span class="category-name">${escapeHtml(category.label)}</span>
+          <span class="category-go">مشاهده</span>
         </a>
       `
     )

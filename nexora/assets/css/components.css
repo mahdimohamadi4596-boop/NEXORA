@@ -120,6 +120,7 @@
 
 /* ===== کارت محصول ===== */
 .product-card {
+  position: relative;
   background: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -140,6 +141,8 @@
 }
 
 .product-card-body {
+  display: flex;
+  flex-direction: column;
   padding: var(--space-4);
 }
 
@@ -158,14 +161,6 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-.product-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  flex-wrap: wrap;
 }
 
 .product-price {
@@ -213,6 +208,11 @@
   transform: scale(1.04);
 }
 
+/* وقتی عکس محصول بارگذاری شد، Placeholder و برچسب دسته پنهان می‌شود */
+.product-image.has-image .product-placeholder {
+  display: none;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
   .product-grid {
@@ -229,7 +229,733 @@
   }
 }
 
-/* وقتی عکس محصول بارگذاری شد، Placeholder و برچسب دسته پنهان می‌شود */
-.product-image.has-image .product-placeholder {
+/* ===== ستاره‌های امتیاز روی کارت محصول ===== */
+.mini-stars {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.mini-star {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: #C7CCD6;
+  stroke-width: 1.6;
+}
+
+.mini-star.is-on {
+  fill: #E0A526;
+  stroke: #E0A526;
+}
+
+/* ===== اسکلتون بارگذاری ===== */
+.sk {
+  display: block;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    90deg,
+    rgba(20, 33, 61, 0.06) 25%,
+    rgba(20, 33, 61, 0.12) 50%,
+    rgba(20, 33, 61, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: sk-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes sk-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.sk-page {
+  width: 100%;
+  display: grid;
+  gap: var(--space-7);
+}
+
+.sk-block {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.sk-title {
+  width: 180px;
+  height: 26px;
+}
+
+.sk-hero {
+  height: 460px;
+  border-radius: 28px;
+}
+
+.sk-cats {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.sk-cat {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 18px;
+}
+
+.sk-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-4);
+}
+
+.sk-card {
+  overflow: hidden;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.sk-img {
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
+}
+
+.sk-body {
+  display: grid;
+  gap: 10px;
+  padding: var(--space-4);
+}
+
+.sk-line {
+  height: 12px;
+}
+
+.sk-w-60 { width: 60%; }
+.sk-w-40 { width: 40%; }
+
+.sk-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.sk-pill {
+  width: 160px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+}
+
+.sk-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.sk-sidebar {
+  height: 520px;
+  border-radius: 24px;
+}
+
+.sk-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+}
+
+.sk-cat-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.sk-cat-icon {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border-radius: 20px;
+}
+
+.sk-cat-card .sk-line {
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .sk-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sk-sidebar {
+    display: none;
+  }
+
+  .sk-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sk-cat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sk-hero {
+    height: 380px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk {
+    animation: none;
+  }
+}
+
+/* ===== اسکلتون صفحه جزئیات محصول و سبد خرید ===== */
+.sk-crumb {
+  width: 260px;
+  height: 14px;
+}
+
+.sk-product-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.sk-gallery {
+  aspect-ratio: 1 / 1;
+  border-radius: 28px;
+}
+
+.sk-info {
+  display: grid;
+  gap: 14px;
+}
+
+.sk-h-lg {
+  height: 22px;
+}
+
+.sk-price {
+  width: 200px;
+  height: 30px;
+  margin-top: var(--space-3);
+}
+
+.sk-btn {
+  width: 100%;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  margin-top: var(--space-3);
+}
+
+.sk-box {
+  height: 180px;
+  border-radius: 22px;
+  margin-top: var(--space-3);
+}
+
+.sk-box-tall {
+  height: 320px;
+  margin-top: 0;
+}
+
+.sk-reviews {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sk-review {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.sk-avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.sk-review-lines {
+  flex: 1;
+  display: grid;
+  gap: 10px;
+  align-content: center;
+}
+
+.sk-cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.sk-cart-items {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sk-cart-line {
+  display: grid;
+  grid-template-columns: 96px 1fr auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.sk-cart-thumb {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-md);
+}
+
+.sk-cart-info {
+  display: grid;
+  gap: 10px;
+}
+
+.sk-cart-summary {
+  height: 340px;
+  border-radius: 22px;
+}
+
+@media (max-width: 900px) {
+  .sk-product-top,
+  .sk-cart-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sk-cart-summary {
+    height: 220px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sk-cart-line {
+    grid-template-columns: 72px 1fr;
+  }
+
+  .sk-cart-thumb {
+    width: 72px;
+    height: 72px;
+  }
+
+  .sk-cart-line > .sk-line {
+    display: none;
+  }
+}
+
+/* ===== دکمه مقایسه روی کارت محصول (بالا-چپ) ===== */
+.compare-toggle {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.compare-toggle:hover {
+  transform: scale(1.06);
+}
+
+.compare-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.compare-toggle.is-selected {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border-color: var(--color-primary);
+}
+
+/* در لیست گوشی، فقط نام محصول از دکمه + فاصله می‌گیرد */
+@media (max-width: 900px) {
+  .products-page .product-card .product-name {
+    padding-left: 36px;
+  }
+}
+
+/* ===== دکمه شناور مقایسه (پایین‌چپ) ===== */
+.cmp-fab {
+  position: fixed;
+  left: 20px;
+  bottom: 24px;
+  z-index: 240;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #14213D 0%, #2B3F6B 100%);
+  color: var(--color-white);
+  box-shadow: 0 14px 30px rgba(20, 33, 61, 0.35);
+  transition: transform var(--transition-fast);
+}
+
+.cmp-fab[hidden] {
   display: none;
+}
+
+.cmp-fab:hover {
+  transform: translateY(-2px);
+}
+
+.cmp-fab svg {
+  width: 24px;
+  height: 24px;
+}
+
+.cmp-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  background: #E0A526;
+  color: #14213D;
+  border: 2px solid var(--color-white);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ===== پس‌زمینه تیره پشت ساید‌بار ===== */
+.cmp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(20, 33, 61, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+}
+
+.cmp-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===== ساید‌بار مقایسه (از چپ) ===== */
+.cmp-panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 260;
+  width: min(580px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 12px 0 40px rgba(20, 33, 61, 0.18);
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+
+.cmp-panel.is-open {
+  transform: translateX(0);
+}
+
+.cmp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(22px + env(safe-area-inset-top, 0px)) 24px 22px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cmp-head h2 {
+  font-size: var(--font-size-lg);
+  color: var(--color-primary);
+}
+
+.cmp-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.cmp-note {
+  margin: 14px 24px 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: #FBEAEA;
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+}
+
+.cmp-note[hidden] {
+  display: none;
+}
+
+.cmp-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+
+.cmp-empty {
+  text-align: center;
+  padding: 40px 0;
+  line-height: 1.9;
+  color: var(--color-text-muted);
+}
+
+.cmp-table-wrap {
+  overflow-x: auto;
+}
+
+.cmp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.cmp-table th,
+.cmp-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.cmp-table thead th {
+  border-bottom: none;
+}
+
+.cmp-table tbody th {
+  text-align: right;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cmp-col {
+  min-width: 120px;
+}
+
+.cmp-thumb {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 8px;
+  border-radius: 16px;
+  background: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cmp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6px;
+}
+
+.cmp-name {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.cmp-remove {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--color-danger);
+}
+
+.cmp-bar {
+  height: 10px;
+  margin-bottom: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  overflow: hidden;
+}
+
+.cmp-bar span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: #7DC8F5;
+}
+
+.cmp-table td small {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.cmp-table td.is-best {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.cmp-table td.is-best .cmp-bar span {
+  background: linear-gradient(90deg, #14213D, #2B3F6B);
+}
+
+.cmp-hint {
+  margin-top: 14px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.cmp-foot {
+  padding: 16px 24px calc(16px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--color-border);
+}
+
+.cmp-clear {
+  width: 100%;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.cmp-clear:hover {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+/* ===== گوشی: دکمه شناور بالای نوار پایین و ساید‌بار تمام‌عرض ===== */
+@media (max-width: 768px) {
+  .cmp-fab {
+    left: 16px;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    width: 46px;
+    height: 46px;
+  }
+
+  .cmp-fab svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .cmp-count {
+    min-width: 18px;
+    height: 18px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cmp-head,
+  .cmp-body,
+  .cmp-foot {
+    padding-inline: 16px;
+  }
+
+  .cmp-note {
+    margin-inline: 16px;
+  }
+}
+
+/* ===== کارت محصول: چیدمان یکسان در همه بخش‌ها =====
+   در RTL: flex-start = راست، flex-end = چپ */
+.product-card-body {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 16px;
+}
+
+.product-card .product-name {
+  min-height: 3.2em;
+}
+
+/* ردیف پایین کارت: قیمت و موجودی، هر دو سمت چپ */
+.product-card-body .card-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* ستاره‌ها بالای قیمت، هر دو سمت چپ */
+.product-card-body .card-price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.product-card-body .mini-stars {
+  margin: 0;
+}
+
+.product-card-body .product-price {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--color-primary);
+}
+
+.product-card-body .card-foot .badge {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  font-size: 10px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+/* ===== خانه در گوشی: قیمت سمت چپ، موجودی زیر قیمت و سمت راست ===== */
+/* در RTL: flex-start = راست، flex-end = چپ */
+@media (max-width: 768px) {
+  .home-block .product-card-body .card-foot {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+  }
+
+  .home-block .product-card-body .card-price-block {
+    order: 1;
+    align-self: flex-end;
+  }
+
+  .home-block .product-card-body .card-foot .badge {
+    order: 2;
+    align-self: flex-start;
+    margin: 8px 0 2px;
+  }
 }

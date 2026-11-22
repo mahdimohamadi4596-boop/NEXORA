@@ -184,7 +184,8 @@
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 10px;
   padding: 14px 16px;
   background: var(--color-white);
   text-align: right;

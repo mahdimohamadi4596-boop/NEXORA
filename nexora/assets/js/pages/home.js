@@ -12,7 +12,7 @@ import {
   promoSection,
 } from "../components/home-sections.js";
 import { featuresSection } from "../components/features.js";
-import { errorBox, loadingBox } from "../components/ui.js";
+import { errorBox, skeletonHome } from "../components/ui.js";
 
 const HERO_VARIANTS = ["full", "split"];
 
@@ -23,7 +23,7 @@ function getHeroVariant() {
 }
 
 export async function renderHome() {
-  setView(loadingBox());
+  setView(skeletonHome());
 
   try {
     const [{ products, categories, labels }, banners, promotions] = await Promise.all([
