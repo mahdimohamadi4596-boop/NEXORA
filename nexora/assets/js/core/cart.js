@@ -47,3 +47,23 @@ export function updateCartBadge() {
     el.hidden = count === 0;
   });
 }
+// ===== کد تخفیف: ذخیره در مرورگر تا از سبد تا تسویه‌حساب باقی بماند =====
+const PROMO_KEY = "nexora-promo";
+export const PROMO_PERCENT = 10;
+
+export function getPromo() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PROMO_KEY) ?? "null");
+    return saved?.applied ? saved : { applied: false, code: "" };
+  } catch {
+    return { applied: false, code: "" };
+  }
+}
+
+export function setPromo(code) {
+  localStorage.setItem(PROMO_KEY, JSON.stringify({ applied: true, code }));
+}
+
+export function clearPromo() {
+  localStorage.removeItem(PROMO_KEY);
+}

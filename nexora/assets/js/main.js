@@ -8,6 +8,8 @@ import { renderCategory } from "./pages/category.js";
 import { renderSearch } from "./pages/search.js";
 import { renderProduct } from "./pages/product.js";
 import { renderCart } from "./pages/cart.js";
+import { renderCheckout } from "./pages/checkout.js";
+import { renderTrack } from "./pages/track.js";
 import { initCompare } from "./components/compare.js";
 import { updateCartBadge } from "./core/cart.js";
 import { renderNotFound } from "./pages/not-found.js";
@@ -99,6 +101,8 @@ function init() {
   registerRoute("/search/:term", renderSearch);
   registerRoute("/product/:id", renderProduct);
   registerRoute("/cart", renderCart);
+  registerRoute("/checkout", renderCheckout);
+  registerRoute("/track", renderTrack);
   registerRoute("*", renderNotFound);
 
   window.addEventListener("hashchange", updateActiveNav);

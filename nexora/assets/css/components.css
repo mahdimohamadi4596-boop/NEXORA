@@ -959,3 +959,70 @@
     margin: 8px 0 2px;
   }
 }
+/* ===== اسکلتون صفحه تسویه‌حساب ===== */
+.sk-checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.sk-checkout-form,
+.sk-checkout-side {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.sk-ck-card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: 22px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+}
+
+.sk-ck-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.sk-field {
+  height: 46px;
+  border-radius: var(--radius-md);
+}
+
+.sk-pay-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.sk-pay {
+  height: 80px;
+  border-radius: var(--radius-md);
+}
+
+.sk-gallery-sk {
+  height: 170px;
+  border-radius: 22px;
+}
+
+.sk-summary-sk {
+  height: 300px;
+  border-radius: 22px;
+}
+
+@media (max-width: 900px) {
+  .sk-checkout-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .sk-ck-grid,
+  .sk-pay-grid {
+    grid-template-columns: 1fr;
+  }
+}

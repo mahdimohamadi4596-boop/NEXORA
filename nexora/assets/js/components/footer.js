@@ -34,8 +34,7 @@ export function footerMarkup(categories = []) {
           <div class="footer-col">
             <h4>تماس با ما</h4>
             <ul>
-              <li>تلفن: 09331786134</li>
-              <li>ایمیل: mahdimohammadi4596@gmail.com</li>
+              <li><a href="https://mahdi-mohammadi.ir/" target="_blank" rel="noopener">mahdi-mohammadi.ir</a></li>
             </ul>
           </div>
         </div>

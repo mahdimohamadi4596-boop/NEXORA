@@ -2,7 +2,15 @@
 import { loadCatalog } from "../core/data.js";
 import { setView } from "../core/router.js";
 import { escapeHtml, formatNumber, formatPrice } from "../core/utils.js";
-import { getCart, setQuantity, removeFromCart, updateCartBadge } from "../core/cart.js";
+import {
+  getCart,
+  setQuantity,
+  removeFromCart,
+  updateCartBadge,
+  getPromo,
+  setPromo,
+  clearPromo,
+} from "../core/cart.js";
 import { productImage } from "../components/image.js";
 import { productCard } from "../components/product-card.js";
 import { button, errorBox, sectionTitle, skeletonCart } from "../components/ui.js";
@@ -12,7 +20,7 @@ const PROMO_CODE = "NEXORA10";
 const PROMO_PERCENT = 10;
 
 let catalog = null;
-let promo = { applied: false, code: "", type: "", text: "" };
+let promo = restorePromo();
 
 export async function renderCart() {
   setView(skeletonCart());
@@ -191,11 +199,19 @@ function draw() {
   bindCart();
 }
 
+function restorePromo() {
+  const saved = getPromo();
+  return saved.applied
+    ? { applied: true, code: saved.code, type: "is-success", text: `کد تخفیف ${formatNumber(PROMO_PERCENT)}٪ اعمال شد.` }
+    : { applied: false, code: "", type: "", text: "" };
+}
+
 function applyPromo(root) {
   const code = root.querySelector(".promo-input").value.trim().toUpperCase();
 
   if (!code) {
     promo = { applied: false, code: "", type: "is-error", text: "کد تخفیف را وارد کنید." };
+    clearPromo();
   } else if (code === PROMO_CODE) {
     promo = {
       applied: true,
@@ -203,8 +219,10 @@ function applyPromo(root) {
       type: "is-success",
       text: `کد تخفیف ${formatNumber(PROMO_PERCENT)}٪ اعمال شد.`,
     };
+    setPromo(code);
   } else {
     promo = { applied: false, code, type: "is-error", text: "کد تخفیف معتبر نیست." };
+    clearPromo();
   }
 
   draw();

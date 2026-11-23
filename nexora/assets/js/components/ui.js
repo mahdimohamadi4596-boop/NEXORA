@@ -158,3 +158,34 @@ export function skeletonCart() {
     </div>
   `;
 }
+// اسکلتون صفحه تسویه‌حساب: فرم، روش پرداخت و خلاصه سفارش
+export function skeletonCheckout() {
+  const fields = Array.from({ length: 4 }, () => `<div class="sk sk-field"></div>`).join("");
+  const pays = Array.from({ length: 3 }, () => `<div class="sk sk-pay"></div>`).join("");
+
+  return `
+    <div class="sk-page sk-checkout" aria-busy="true" aria-label="در حال بارگذاری">
+      <div class="sk sk-title"></div>
+      <div class="sk-checkout-layout">
+        <div class="sk-checkout-form">
+          <div class="sk-ck-card">
+            <div class="sk sk-line sk-w-40"></div>
+            <div class="sk-ck-grid">${fields}</div>
+          </div>
+          <div class="sk-ck-card">
+            <div class="sk sk-line sk-w-40"></div>
+            <div class="sk-ck-grid">${fields}</div>
+          </div>
+          <div class="sk-ck-card">
+            <div class="sk sk-line sk-w-40"></div>
+            <div class="sk-pay-grid">${pays}</div>
+          </div>
+        </div>
+        <div class="sk-checkout-side">
+          <div class="sk sk-gallery-sk"></div>
+          <div class="sk sk-summary-sk"></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
