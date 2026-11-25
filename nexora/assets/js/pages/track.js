@@ -117,7 +117,7 @@ function cell(item, more) {
   `;
 }
 
-function bentoMarkup(items = []) {
+export function bentoMarkup(items = []) {
   const shown = items.slice(0, MAX_BENTO);
   if (!shown.length) return "";
 
@@ -191,60 +191,48 @@ async function copyText(text) {
 }
 
 // ---------- صفحه ----------
-export function renderTrack() {
-  clearInterval(timer);
-  activeCode = null;
-  const orders = getOrders();
-
-  setView(`
-    <section class="track-page">
-      <h1>پیگیری سفارش</h1>
-      <p class="track-rule">زمان پردازش هر مرحله از سفارش حداکثر ۱۰ دقیقه است.</p>
-
+// کادر پیگیری: قابل استفاده در صفحه «پیگیری سفارش» و داخل حساب کاربری
+export function trackWidgetMarkup() {
+  return `
+    <div class="track-search">
+      <p class="track-rule">کد پیگیری سفارش خود را وارد کنید. زمان پردازش هر مرحله حداکثر ۱۰ دقیقه است.</p>
       <form class="track-form">
         <input name="code" placeholder="کد پیگیری، مثلاً NX-48273516" autocomplete="off">
         <button type="submit" class="btn btn-primary btn-md">پیگیری</button>
       </form>
-
       <p class="track-msg" hidden></p>
       <div class="track-result"></div>
+    </div>
+  `;
+}
 
-      ${ordersSection(orders)}
-    </section>
-  `);
+export function bindTrackWidget() {
+  clearInterval(timer);
+  activeCode = null;
 
-  const page = document.querySelector(".track-page");
+  const form = document.querySelector(".track-form");
+  if (!form) return;
 
-  page.querySelector(".track-form").addEventListener("submit", (event) => {
+  form.addEventListener("submit", (event) => {
     event.preventDefault();
     show(event.currentTarget.elements.code.value);
   });
 
-  page.addEventListener("click", async (event) => {
-    const copyBtn = event.target.closest(".order-copy");
-    if (copyBtn) {
-      const label = copyBtn.querySelector("span");
-      const ok = await copyText(copyBtn.dataset.copy);
-      copyBtn.classList.toggle("is-copied", ok);
-      label.textContent = ok ? "کپی شد" : "خطا";
-      setTimeout(() => {
-        copyBtn.classList.remove("is-copied");
-        label.textContent = "کپی";
-      }, COPY_RESET_MS);
-      return;
-    }
+  // اگر از صفحه «سفارش‌های من» آمده باشد، کد خودکار وارد و سفارش نمایش داده می‌شود
+  const pending = localStorage.getItem("nexora-track-pending");
+  if (pending) {
+    localStorage.removeItem("nexora-track-pending");
+    form.elements.code.value = pending;
+    show(pending);
+  }
+}
 
-    const detailBtn = event.target.closest(".order-detail");
-    if (detailBtn) {
-      show(detailBtn.dataset.detail);
-      document.querySelector(".track-result").scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
-    }
-
-    const allBtn = event.target.closest(".order-all");
-    if (allBtn) {
-      page.querySelector(".order-more").hidden = false;
-      allBtn.parentElement.remove();
-    }
-  });
+export function renderTrack() {
+  setView(`
+    <section class="track-page">
+      <h1>پیگیری سفارش</h1>
+      ${trackWidgetMarkup()}
+    </section>
+  `);
+  bindTrackWidget();
 }

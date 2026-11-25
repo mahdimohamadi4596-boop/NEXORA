@@ -54,3 +54,10 @@ export function orderStatus(order) {
 export function randomPaymentSuccess() {
   return Math.random() < SUCCESS_RATE;
 }
+// لغو سفارش: وضعیت را قرمز می‌کند و پیگیری را متوقف نمی‌کند
+export function cancelOrder(code) {
+  const orders = getOrders().map((order) =>
+    order.code === code ? { ...order, cancelled: true } : order
+  );
+  saveOrders(orders);
+}

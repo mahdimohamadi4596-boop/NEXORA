@@ -1,6 +1,8 @@
 // نقطه ورود اصلی NEXORA
 import { registerRoute, startRouter, navigate } from "./core/router.js";
 import { loadCatalog } from "./core/data.js";
+import { updateCartBadge } from "./core/cart.js";
+import { isLoggedIn, initFavoriteButtons } from "./core/user.js";
 import { renderHome } from "./pages/home.js";
 import { renderProducts } from "./pages/products.js";
 import { renderCategories } from "./pages/categories.js";
@@ -10,9 +12,10 @@ import { renderProduct } from "./pages/product.js";
 import { renderCart } from "./pages/cart.js";
 import { renderCheckout } from "./pages/checkout.js";
 import { renderTrack } from "./pages/track.js";
-import { initCompare } from "./components/compare.js";
-import { updateCartBadge } from "./core/cart.js";
+import { renderAccount } from "./pages/account.js";
+import { renderAuth } from "./pages/auth.js";
 import { renderNotFound } from "./pages/not-found.js";
+import { initCompare } from "./components/compare.js";
 import { footerMarkup } from "./components/footer.js";
 import { bottomNavMarkup, activeNavKey } from "./components/bottom-nav.js";
 
@@ -22,6 +25,13 @@ const SEARCH_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 
 function currentPath() {
   return window.location.hash.replace(/^#/, "") || "/";
+}
+
+// دکمه‌ی هدر: برای کاربر وارد شده «حساب من»، برای مهمان «ثبت‌نام / ورود»
+function authLink() {
+  return isLoggedIn()
+    ? `<a href="#/account" class="header-auth">حساب من</a>`
+    : `<a href="#/auth" class="header-auth">ثبت‌نام کنید / وارد شوید</a>`;
 }
 
 function renderHeader() {
@@ -39,7 +49,7 @@ function renderHeader() {
           <a href="#/cart">سبد خرید <span class="cart-count" hidden>0</span></a>
           <a href="#/account">حساب کاربری</a>
         </nav>
-        <a href="#/account" class="header-auth">ثبت‌نام کنید / وارد شوید</a>
+        ${authLink()}
       </div>
       <div class="header-search-row">
         <form class="header-search" role="search">
@@ -91,8 +101,15 @@ function init() {
   renderHeader();
   updateCartBadge();
   renderBottomNav();
-  initCompare();
   renderFooter();
+  initCompare();
+  initFavoriteButtons();
+
+  // بعد از ورود یا خروج، هدر و شمارنده سبد دوباره ساخته می‌شوند
+  window.addEventListener("session-change", () => {
+    renderHeader();
+    updateCartBadge();
+  });
 
   registerRoute("/", renderHome);
   registerRoute("/products", renderProducts);
@@ -103,6 +120,10 @@ function init() {
   registerRoute("/cart", renderCart);
   registerRoute("/checkout", renderCheckout);
   registerRoute("/track", renderTrack);
+  registerRoute("/auth", renderAuth);
+  registerRoute("/account", renderAccount);
+  registerRoute("/account/:section", renderAccount);
+  registerRoute("/account/:section/:filter", renderAccount);
   registerRoute("*", renderNotFound);
 
   window.addEventListener("hashchange", updateActiveNav);
