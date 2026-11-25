@@ -10,8 +10,11 @@ export function heroMarkup(banners, variant = "full") {
       (banner, index) => `
         <article class="hero-slide ${index === 0 ? "is-active" : ""}">
           <div class="hero-media">
-            <img src="${escapeHtml(banner.image)}" alt="${escapeHtml(banner.title)}"
-                 loading="${index === 0 ? "eager" : "lazy"}" onerror="this.remove()">
+            <picture>
+              <source media="(max-width: 768px)" srcset="${escapeHtml(banner.image_mobile ?? banner.image)}">
+              <img src="${escapeHtml(banner.image)}" alt="${escapeHtml(banner.title)}"
+                   loading="${index === 0 ? "eager" : "lazy"}" onerror="this.remove()">
+            </picture>
           </div>
           <div class="hero-content">
             <div class="hero-text">

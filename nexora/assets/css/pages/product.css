@@ -1373,3 +1373,157 @@
     min-width: 44px;
   }
 }
+/* ===== قلب علاقه‌مندی بالا-چپ کادر عکس محصول (دسکتاپ و گوشی) ===== */
+.product-gallery .detail-favorite {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.product-gallery .detail-favorite:hover {
+  transform: scale(1.06);
+}
+
+.product-gallery .detail-favorite svg {
+  width: 20px;
+  height: 20px;
+}
+
+.product-gallery .detail-favorite.is-selected {
+  color: #D6457A;
+  border-color: rgba(214, 69, 122, 0.4);
+}
+/* ===== قلب علاقه‌مندی: چپ، زیر دکمه زوم، دایره کوچک‌تر و قلب بزرگ‌تر ===== */
+.product-gallery .detail-favorite {
+  top: 68px;
+  right: auto;
+  left: 16px;
+  width: 36px;
+  height: 36px;
+}
+
+.product-gallery .detail-favorite svg {
+  width: 24px;
+  height: 24px;
+}
+/* ===== قلب علاقه‌مندی: بالا-چپ کادر اطلاعات محصول ===== */
+.product-detail {
+  position: relative;
+}
+
+.product-info {
+  position: relative;
+}
+
+.product-info .detail-favorite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: auto;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.product-info .detail-favorite:hover {
+  transform: scale(1.06);
+}
+
+.product-info .detail-favorite svg {
+  width: 24px;
+  height: 24px;
+}
+
+.product-info .detail-favorite.is-selected {
+  color: #D6457A;
+  border-color: rgba(214, 69, 122, 0.4);
+}
+/* ===== قلب علاقه‌مندی: دسکتاپ بالا-چپ کادر اطلاعات، گوشی بالا-چپ عکس ===== */
+.product-gallery .detail-favorite {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: auto;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.product-gallery .detail-favorite svg {
+  width: 24px;
+  height: 24px;
+}
+
+.product-gallery .detail-favorite.is-selected {
+  color: #D6457A;
+  border-color: rgba(214, 69, 122, 0.4);
+}
+
+/* دسکتاپ: قلب بالا-چپ کادر اطلاعات، نه عکس */
+@media (min-width: 901px) {
+  .product-gallery .detail-favorite {
+    display: none;
+  }
+
+  .product-info {
+    position: relative;
+  }
+
+  .product-info .detail-favorite {
+    display: flex;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .product-info .detail-favorite svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+/* گوشی: دکمه‌ی کادر اطلاعات مخفی است، قلب فقط روی عکس دیده می‌شود */
+@media (max-width: 900px) {
+  .product-info .detail-favorite {
+    display: none;
+  }
+}

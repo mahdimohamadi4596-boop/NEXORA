@@ -34,14 +34,31 @@ function authLink() {
     : `<a href="#/auth" class="header-auth">ثبت‌نام کنید / وارد شوید</a>`;
 }
 
+const CART_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/></svg>`;
+
+// دکمه‌های سمت چپ هدر: مهمان «ورود / ثبت‌نام»، کاربر وارد شده در گوشی «سبد» و در دسکتاپ «حساب من»
+function headerActions() {
+  if (!isLoggedIn()) {
+    return `<a href="#/auth" class="header-auth"><span class="auth-long">ثبت‌نام کنید / وارد شوید</span><span class="auth-short">ورود / ثبت‌نام</span></a>`;
+  }
+  return `
+    <a href="#/account" class="header-auth is-member">حساب من</a>
+    <a href="#/account/orders" class="header-cart" aria-label="سفارش‌های من">${CART_ICON}</a>
+  `;
+}
+
 function renderHeader() {
   const mount = document.getElementById("site-header");
   if (!mount) return;
 
   mount.innerHTML = `
-    <header class="site-header">
+    <header class="site-header ${currentPath() === "/" ? "is-home" : ""}">
       <div class="header-inner">
-        <a href="#/" class="header-logo">${SITE_NAME}</a>
+        <a href="#/" class="header-logo">
+          <span class="logo-text">${SITE_NAME}</span>
+          <img class="logo-img" src="assets/images/brand/logo.png" alt="${SITE_NAME}"
+               onerror="this.parentElement.classList.add('no-logo')">
+        </a>
         <nav class="header-nav">
           <a href="#/">خانه</a>
           <a href="#/products">محصولات</a>
@@ -49,7 +66,11 @@ function renderHeader() {
           <a href="#/cart">سبد خرید <span class="cart-count" hidden>0</span></a>
           <a href="#/account">حساب کاربری</a>
         </nav>
-        ${authLink()}
+        <div class="header-actions">${headerActions()}</div>
+      </div>
+      <div class="header-intro">
+        <p class="header-tagline">تجربه‌ای متفاوت، ساده و هوشمند</p>
+        <h2 class="header-title">همه چیز، در یک تجربه بهتر.</h2>
       </div>
       <div class="header-search-row">
         <form class="header-search" role="search">
@@ -78,6 +99,7 @@ function renderBottomNav() {
 
 function updateActiveNav() {
   const key = activeNavKey(currentPath());
+  document.querySelector(".site-header")?.classList.toggle("is-home", currentPath() === "/");
   document.querySelectorAll(".bottom-nav-item").forEach((item) => {
     item.classList.toggle("is-active", item.dataset.key === key);
   });

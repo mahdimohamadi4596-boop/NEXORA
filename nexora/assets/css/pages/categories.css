@@ -653,3 +653,86 @@
     color: var(--color-text);
   }
 }
+/* ===== دسته‌بندی‌ها در گوشی (صفحه خانه): بدون کادر، چهار آیکون کوچک، کشیدن با انگشت ===== */
+@media (max-width: 600px) {
+  .home-categories {
+    margin-top: 36px;
+    margin-bottom: 12px;
+  }
+
+  .category-slider.glass-panel {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    overflow: visible;
+  }
+
+  .category-slider .glass-title {
+    margin-bottom: 16px;
+    text-align: right;
+  }
+
+  .category-slider .glass-title h2 {
+    color: var(--color-primary);
+    font-size: 18px;
+  }
+
+  .category-slider .glass-title p {
+    color: var(--color-text-muted);
+  }
+
+  .category-slider .slider-arrow {
+    display: none;
+  }
+
+  .category-slider .category-row {
+    gap: 0;
+  }
+
+  .category-slider .category-viewport {
+    --visible: 4;
+    touch-action: pan-y;
+  }
+
+  .category-slider .category-track {
+    gap: 8px;
+  }
+
+  .category-slider .category-track > .category-card {
+    flex: 0 0 calc((100% - 3 * 8px) / 4);
+    padding: 6px 2px;
+    gap: 8px;
+    background: none;
+    border: none;
+    color: var(--color-text);
+  }
+
+  .category-slider .category-card:hover {
+    background: none;
+    transform: none;
+  }
+
+  .category-slider .category-icon,
+  .category-slider .category-card:hover .category-icon {
+    width: 66px;
+    height: 66px;
+    border-radius: 16px;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+
+  .category-slider .category-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .category-slider .category-name {
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--color-text);
+  }
+}

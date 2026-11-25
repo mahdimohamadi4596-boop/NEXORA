@@ -6,8 +6,10 @@
       "subtitle": "ماوس، کیبورد و پدموس با کیفیت برای کار و بازی",
       "cta_label": "مشاهده محصولات",
       "cta_href": "#/products",
-      "image": "assets/images/banners/banner-01.jpg",
-      "image_name": "banner-01.jpg"
+      "image": "assets/images/banners/banner-01.webp",
+      "image_name": "banner-01.webp",
+      "image_mobile": "assets/images/banners/mobile-banner-01.webp",
+      "image_mobile_name": "mobile-banner-01.webp"
     },
     {
       "id": 2,
@@ -15,8 +17,10 @@
       "subtitle": "هدفون و اسپیکر با طراحی مناسب کار و سرگرمی",
       "cta_label": "مشاهده محصولات",
       "cta_href": "#/products",
-      "image": "assets/images/banners/banner-02.jpg",
-      "image_name": "banner-02.jpg"
+      "image": "assets/images/banners/banner-02.webp",
+      "image_name": "banner-02.webp",
+      "image_mobile": "assets/images/banners/mobile-banner-02.webp",
+      "image_mobile_name": "mobile-banner-02.webp"
     },
     {
       "id": 3,
@@ -24,17 +28,21 @@
       "subtitle": "دانگل Wi-Fi و Bluetooth با ارسال فوری",
       "cta_label": "مشاهده محصولات",
       "cta_href": "#/products",
-      "image": "assets/images/banners/banner-03.jpg",
-      "image_name": "banner-03.jpg"
+      "image": "assets/images/banners/banner-03.webp",
+      "image_name": "banner-03.webp",
+      "image_mobile": "assets/images/banners/mobile-banner-03.webp",
+      "image_mobile_name": "mobile-banner-03.webp"
     },
     {
       "id": 4,
-      "title": "اتصال پایدار در هر جایی",
-      "subtitle": "دانگل Wi-Fi و Bluetooth با ارسال فوری",
+      "title": "آرامش دستان شما",
+      "subtitle": "با هر کلیک ایده هایت را وارد کن",
       "cta_label": "مشاهده محصولات",
       "cta_href": "#/products",
-      "image": "assets/images/banners/banner-04.jpg",
-      "image_name": "banner-04.jpg"
+      "image": "assets/images/banners/banner-03.webp",
+      "image_name": "banner-03.webp",
+      "image_mobile": "assets/images/banners/mobile-banner-03.webp",
+      "image_mobile_name": "mobile-banner-03.webp"
     }
   ]
 }

@@ -3,6 +3,7 @@ import { loadCatalog, loadReviews } from "../core/data.js";
 import { setView } from "../core/router.js";
 import { escapeHtml, formatNumber, formatPrice } from "../core/utils.js";
 import { addToCart } from "../core/cart.js";
+import { isFavorite, heartIcon } from "../core/user.js";
 import { productCard } from "../components/product-card.js";
 import { productImage } from "../components/image.js";
 import { badge, errorBox, sectionTitle, skeletonProduct } from "../components/ui.js";
@@ -453,9 +454,19 @@ export async function renderProduct({ id }) {
       <section class="product-detail">
         <div class="product-gallery">
           ${productImage({ src: product.image, alt: product.name, label: categoryLabel })}
+          <button type="button" class="detail-favorite ${isFavorite(product.id) ? "is-selected" : ""}"
+                  data-favorite-id="${product.id}" aria-pressed="${isFavorite(product.id)}"
+                  aria-label="افزودن به علاقه‌مندی‌ها" title="علاقه‌مندی">
+            ${heartIcon(isFavorite(product.id))}
+          </button>
         </div>
 
         <div class="product-info">
+          <button type="button" class="detail-favorite ${isFavorite(product.id) ? "is-selected" : ""}"
+                  data-favorite-id="${product.id}" aria-pressed="${isFavorite(product.id)}"
+                  aria-label="افزودن به علاقه‌مندی‌ها" title="علاقه‌مندی">
+            ${heartIcon(isFavorite(product.id))}
+          </button>
           <p class="product-brand">${escapeHtml(product.brand)}</p>
           <h1>${escapeHtml(product.name)}</h1>
           <p class="product-desc">${escapeHtml(product.description)}</p>
