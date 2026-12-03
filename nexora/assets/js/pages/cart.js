@@ -10,6 +10,7 @@ import {
   getPromo,
   setPromo,
   clearPromo,
+  PROMO_PERCENT,
 } from "../core/cart.js";
 import { productImage } from "../components/image.js";
 import { productCard } from "../components/product-card.js";
@@ -17,7 +18,6 @@ import { button, errorBox, sectionTitle, skeletonCart } from "../components/ui.j
 
 const SHIPPING_COST = 45000;
 const PROMO_CODE = "NEXORA10";
-const PROMO_PERCENT = 10;
 
 let catalog = null;
 let promo = restorePromo();

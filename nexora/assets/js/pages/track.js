@@ -1,7 +1,7 @@
 // صفحه پیگیری سفارش: مسیر زنده، جستجو با کد، و کارت سفارش‌های این دستگاه
 import { setView } from "../core/router.js";
 import { escapeHtml, formatNumber, formatPrice } from "../core/utils.js";
-import { STATUSES, findOrder, getOrders, orderStatus } from "../core/orders.js";
+import { STATUSES, findOrder, orderStatus } from "../core/orders.js";
 
 const REFRESH_MS = 15000;
 const VISIBLE_ORDERS = 4;

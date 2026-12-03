@@ -537,7 +537,7 @@ export async function renderProduct({ id }) {
       </section>
     `);
 
-    bindSellers(inStock);
+    bindSellers();
     bindPurchase(product);
     bindZoom();
     bindReviewsMore();

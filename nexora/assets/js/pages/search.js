@@ -2,5 +2,5 @@
 import { renderProducts } from "./products.js";
 
 export async function renderSearch({ term = "" }) {
-  await renderProducts({ query: decodeURIComponent(term) });
+  await renderProducts({ query: term });
 }
