@@ -105,3 +105,37 @@ class UserOut(BaseModel):
 class AuthOut(BaseModel):
     token: str
     user: UserOut
+
+class CartLineOut(BaseModel):
+    product_id: int
+    name: str
+    brand: str
+    image: str | None
+    price: int
+    stock: int
+    qty: int
+    line_total: int
+    available: bool
+
+
+class CartOut(BaseModel):
+    items: list[CartLineOut]
+    subtotal: int
+    discount: int
+    shipping: int
+    total: int
+    promo_code: str | None
+    promo_percent: int
+
+
+class CartAddIn(BaseModel):
+    product_id: int
+    qty: int = Field(default=1, ge=1, le=99)
+
+
+class CartUpdateIn(BaseModel):
+    qty: int = Field(ge=1, le=99)
+
+
+class PromoIn(BaseModel):
+    code: str = Field(min_length=1, max_length=30)
