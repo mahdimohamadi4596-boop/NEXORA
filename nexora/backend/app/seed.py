@@ -2,7 +2,13 @@ import json
 from pathlib import Path
 
 from app.database import Base, SessionLocal, engine
-from app.models import Banner, Category, Product, Promotion, Review
+from app.models import (
+    Banner,
+    Category,
+    Product,
+    Promotion,
+    Review,
+)
 
 # مسیر: nexora/backend/app/seed.py → nexora/data/
 DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"

@@ -1,4 +1,4 @@
-from sqlalchemy import JSON, Boolean, Column, ForeignKey, Integer, String, UniqueConstraint
+from sqlalchemy import JSON, Boolean, Column, DateTime, ForeignKey, Integer, String, UniqueConstraint
 
 from app.database import Base
 
@@ -93,3 +93,68 @@ class CartItem(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     product_id = Column(Integer, ForeignKey("products.id"), nullable=False)
     qty = Column(Integer, nullable=False, default=1)
+
+class Address(Base):
+    __tablename__ = "addresses"
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    province = Column(String, nullable=False)
+    city = Column(String, nullable=False)
+    address = Column(String, nullable=False)
+    postal = Column(String, nullable=False)
+
+
+class Favorite(Base):
+    __tablename__ = "favorites"
+    __table_args__ = (UniqueConstraint("user_id", "product_id", name="uq_fav_user_product"),)
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    product_id = Column(Integer, ForeignKey("products.id"), nullable=False)
+
+
+class AccessibilitySetting(Base):
+    __tablename__ = "accessibility_settings"
+
+    user_id = Column(Integer, ForeignKey("users.id"), primary_key=True)
+    hearing = Column(Boolean, nullable=False, default=False)
+    vision = Column(Boolean, nullable=False, default=False)
+    mobility = Column(Boolean, nullable=False, default=False)
+    speech = Column(Boolean, nullable=False, default=False)
+
+
+class Order(Base):
+    __tablename__ = "orders"
+
+    id = Column(Integer, primary_key=True)
+    code = Column(String, unique=True, nullable=False, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    created_at = Column(DateTime, nullable=False)
+    payment = Column(String, nullable=False)
+    buyer_name = Column(String, nullable=False)
+    buyer_phone = Column(String, nullable=False)
+    province = Column(String, nullable=False)
+    city = Column(String, nullable=False)
+    address = Column(String, nullable=False)
+    postal = Column(String, nullable=False)
+    note = Column(String, nullable=False, default="")
+    subtotal = Column(Integer, nullable=False)
+    discount = Column(Integer, nullable=False, default=0)
+    promo_code = Column(String, nullable=True)
+    shipping_cost = Column(Integer, nullable=False)
+    total = Column(Integer, nullable=False)
+    cancelled = Column(Boolean, nullable=False, default=False)
+
+
+class OrderItem(Base):
+    __tablename__ = "order_items"
+
+    id = Column(Integer, primary_key=True)
+    order_id = Column(Integer, ForeignKey("orders.id"), nullable=False)
+    product_id = Column(Integer, ForeignKey("products.id"), nullable=False)
+    name = Column(String, nullable=False)
+    image = Column(String, nullable=True)
+    label = Column(String, nullable=False, default="")
+    price = Column(Integer, nullable=False)
+    qty = Column(Integer, nullable=False)

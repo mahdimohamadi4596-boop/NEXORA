@@ -7,6 +7,8 @@ from app.products import router as products_router
 from app.content import router as content_router
 from app.auth import router as auth_router
 from app.cart import router as cart_router
+from app.orders import router as orders_router
+from app.account import router as account_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -24,6 +26,8 @@ app.include_router(products_router)
 app.include_router(content_router)
 app.include_router(auth_router)
 app.include_router(cart_router)
+app.include_router(orders_router)
+app.include_router(account_router)
 
 @app.get("/api/health")
 def health():
