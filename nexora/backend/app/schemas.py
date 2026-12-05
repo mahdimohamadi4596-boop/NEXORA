@@ -63,3 +63,45 @@ class ReviewsResponse(BaseModel):
     average: float
     count: int
     items: list[ReviewOut]
+
+
+from pydantic import EmailStr, Field, field_validator
+import re
+
+PHONE_RE = re.compile(r"^09\d{9}$")
+
+
+class RegisterIn(BaseModel):
+    first_name: str = Field(min_length=1, max_length=50)
+    last_name: str = Field(min_length=1, max_length=50)
+    phone: str
+    email: EmailStr | None = None
+    password: str = Field(min_length=6, max_length=128)
+
+    @field_validator("phone")
+    @classmethod
+    def check_phone(cls, value: str) -> str:
+        if not PHONE_RE.match(value):
+            raise ValueError("شماره موبایل معتبر نیست")
+        return value
+
+
+class LoginIn(BaseModel):
+    # ورود با موبایل یا ایمیل
+    contact: str = Field(min_length=3, max_length=120)
+    password: str = Field(min_length=6, max_length=128)
+
+
+class UserOut(BaseModel):
+    id: int
+    first_name: str
+    last_name: str
+    phone: str
+    email: str | None
+
+    model_config = {"from_attributes": True}
+
+
+class AuthOut(BaseModel):
+    token: str
+    user: UserOut

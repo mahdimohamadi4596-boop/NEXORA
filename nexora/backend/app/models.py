@@ -60,3 +60,27 @@ class Review(Base):
     buyer = Column(Boolean, nullable=False, default=False)
     date = Column(String, nullable=False)
     text = Column(String, nullable=False, default="")
+
+from datetime import datetime
+
+from sqlalchemy import DateTime
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id = Column(Integer, primary_key=True)
+    first_name = Column(String, nullable=False, default="")
+    last_name = Column(String, nullable=False, default="")
+    phone = Column(String, unique=True, nullable=False)
+    email = Column(String, unique=True, nullable=True)
+    password_hash = Column(String, nullable=False)
+    created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
+
+
+class Session(Base):
+    __tablename__ = "sessions"
+
+    token = Column(String, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    expires_at = Column(DateTime, nullable=False)
