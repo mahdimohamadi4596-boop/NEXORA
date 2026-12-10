@@ -1,5 +1,5 @@
 // لایه ارتباط با بک‌اند: آدرس پایه، توکن و مدیریت خطا
-export const API_BASE = "http://localhost:8001/api";
+export const API_BASE = "https://nexora-gp68.onrender.com/api";
 const TOKEN_KEY = "nexora-token";
 
 export class ApiError extends Error {
