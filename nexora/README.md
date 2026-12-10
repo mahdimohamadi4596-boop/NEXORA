@@ -15,6 +15,13 @@ python -m http.server 8000
 سپس در مرورگر باز کنید:
 
 http://localhost:8000
+--
+cd D:\Python\Ai-NEXORA\nexora\backend
+uvicorn app.main:app --reload --port 8001
+--
+cd D:\Python\Ai-NEXORA\nexora
+python -m http.server 8000
+
 
 ## ساختار
 

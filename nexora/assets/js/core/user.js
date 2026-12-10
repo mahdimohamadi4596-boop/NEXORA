@@ -1,77 +1,115 @@
-// وضعیت کاربر، پروفایل، آدرس‌ها و علاقه‌مندی‌ها (نمایشی و فقط در مرورگر)
-// در مرحله بک‌اند، این توابع به API متصل می‌شوند.
-const SESSION_KEY = "nexora-session";
-const PROFILE_KEY = "nexora-profile";
-const ADDRESS_KEY = "nexora-addresses";
-const FAV_KEY = "nexora-favorites";
+// وضعیت کاربر، پروفایل، آدرس‌ها، علاقه‌مندی‌ها و دسترس‌پذیری: همه از بک‌اند
+import { request, getToken, setToken, clearToken } from "./api.js";
 
-function read(key, fallback) {
+// ---------- ورود و ثبت‌نام ----------
+export function isLoggedIn() {
+  return Boolean(getToken());
+}
+
+export async function register(payload) {
+  const data = await request("/auth/register", { method: "POST", body: payload });
+  setToken(data.token);
+  window.dispatchEvent(new Event("session-change"));
+  return data.user;
+}
+
+export async function login(contact, password) {
+  const data = await request("/auth/login", {
+    method: "POST",
+    body: { contact, password },
+  });
+  setToken(data.token);
+  window.dispatchEvent(new Event("session-change"));
+  return data.user;
+}
+
+export async function logout() {
   try {
-    const value = JSON.parse(localStorage.getItem(key) ?? "null");
-    return value ?? fallback;
-  } catch {
-    return fallback;
+    await request("/auth/logout", { method: "POST" });
+  } finally {
+    clearToken();
+    window.dispatchEvent(new Event("session-change"));
   }
 }
 
-function write(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
-}
-
-// ---------- ورود (نمایشی) ----------
-export function isLoggedIn() {
-  return Boolean(read(SESSION_KEY, null));
-}
-
-export function login(profile) {
-  write(SESSION_KEY, { loggedAt: Date.now() });
-  saveProfile(profile);
-  window.dispatchEvent(new Event("session-change"));
-}
-
-export function logout() {
-  localStorage.removeItem(SESSION_KEY);
-  window.dispatchEvent(new Event("session-change"));
-}
-
 // ---------- پروفایل ----------
-export function getProfile() {
-  return read(PROFILE_KEY, { firstName: "", lastName: "", phone: "", email: "" });
+let profileCache = null;
+
+export async function getProfile() {
+  if (!profileCache) {
+    profileCache = await request("/account/profile");
+  }
+  return profileCache;
 }
 
-export function saveProfile(profile) {
-  write(PROFILE_KEY, { ...getProfile(), ...profile });
+export async function saveProfile(payload) {
+  profileCache = await request("/account/profile", { method: "PUT", body: payload });
+  return profileCache;
 }
 
 // ---------- آدرس‌ها ----------
-export function getAddresses() {
-  return read(ADDRESS_KEY, []);
+export async function getAddresses() {
+  return request("/account/addresses");
 }
 
-export function addAddress(address) {
-  write(ADDRESS_KEY, [{ ...address, id: Date.now() }, ...getAddresses()]);
+export async function addAddress(address) {
+  return request("/account/addresses", { method: "POST", body: address });
 }
 
-export function removeAddress(id) {
-  write(ADDRESS_KEY, getAddresses().filter((item) => item.id !== id));
+export async function removeAddress(id) {
+  return request(`/account/addresses/${id}`, { method: "DELETE" });
+}
+
+// ---------- دسترس‌پذیری ----------
+export const ACCESSIBILITY_OPTIONS = [
+  { key: "hearing", label: "کم‌شنوا یا ناشنوا" },
+  { key: "vision", label: "کم‌بینا یا نابینا" },
+  { key: "mobility", label: "محدودیت حرکتی" },
+  { key: "speech", label: "اختلال گفتاری" },
+];
+
+export async function getAccessibility() {
+  return request("/account/accessibility");
+}
+
+export async function saveAccessibility(value) {
+  return request("/account/accessibility", { method: "PUT", body: value });
 }
 
 // ---------- علاقه‌مندی‌ها ----------
-export function getFavorites() {
-  return read(FAV_KEY, []).map(Number);
+// لیست علاقه‌مندی‌ها یک‌بار از سرور خوانده می‌شود و در حافظه نگه داشته می‌شود
+let favoritesCache = null;
+
+export async function getFavorites() {
+  if (!favoritesCache) {
+    const items = await request("/account/favorites");
+    favoritesCache = new Set(items.map((item) => item.product_id));
+  }
+  return [...favoritesCache];
+}
+
+export async function loadFavoriteItems() {
+  return request("/account/favorites");
 }
 
 export function isFavorite(id) {
-  return getFavorites().includes(Number(id));
+  return favoritesCache ? favoritesCache.has(Number(id)) : false;
 }
 
-export function toggleFavorite(id) {
+export async function toggleFavorite(id) {
   const numId = Number(id);
-  const list = getFavorites();
-  const next = list.includes(numId) ? list.filter((x) => x !== numId) : [...list, numId];
-  write(FAV_KEY, next);
+  if (!favoritesCache) await getFavorites();
+
+  if (favoritesCache.has(numId)) {
+    await request(`/account/favorites/${numId}`, { method: "DELETE" });
+    favoritesCache.delete(numId);
+  } else {
+    await request(`/account/favorites/${numId}`, { method: "PUT" });
+    favoritesCache.add(numId);
+  }
+
   window.dispatchEvent(new Event("favorites-change"));
-  return next.includes(numId);
+  return favoritesCache.has(numId);
 }
 
 export function heartIcon(selected) {
@@ -87,32 +125,16 @@ export function syncFavoriteButtons() {
   });
 }
 
-// یک بار در راه‌اندازی صدا زده می‌شود؛ کلیک روی هر قلب را مدیریت می‌کند
+// یک بار در راه‌اندازی صدا زده می‌شود؛ کلیک روی قلب را مدیریت می‌کند
 export function initFavoriteButtons() {
-  document.addEventListener("click", (event) => {
+  document.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-favorite-id]");
     if (!button) return;
-    toggleFavorite(button.dataset.favoriteId);
+    if (!isLoggedIn()) {
+      window.location.hash = "/auth";
+      return;
+    }
+    await toggleFavorite(button.dataset.favoriteId);
     syncFavoriteButtons();
   });
-}
-// ===== دسترس‌پذیری: ذخیره‌ی گزینه‌های فعال کاربر (نمایشی، در مرورگر) =====
-const ACCESS_KEY = "nexora-accessibility";
-
-export const ACCESSIBILITY_OPTIONS = [
-  { key: "hearing", label: "کم‌شنوا یا ناشنوا" },
-  { key: "vision", label: "کم‌بینا یا نابینا" },
-  { key: "mobility", label: "محدودیت حرکتی" },
-  { key: "speech", label: "اختلال گفتاری" },
-];
-
-export function getAccessibility() {
-  const saved = read(ACCESS_KEY, {});
-  return Object.fromEntries(
-    ACCESSIBILITY_OPTIONS.map((option) => [option.key, Boolean(saved[option.key])])
-  );
-}
-
-export function saveAccessibility(value) {
-  write(ACCESS_KEY, value);
 }

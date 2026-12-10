@@ -1,75 +1,60 @@
-// لایه داده: خواندن فایل‌های JSON یک‌بار و نگهداری در کش
-// امتیاز میانگین نظرات به هر محصول اضافه می‌شود تا کارت‌ها بتوانند آن را نشان دهند.
-const PRODUCTS_URL = "data/products.json";
-const BANNERS_URL = "data/banners.json";
-const PROMOTIONS_URL = "data/promotions.json";
-const REVIEWS_URL = "data/reviews.json";
+// لایه داده: همه داده‌ها از بک‌اند خوانده می‌شوند و یک‌بار در کش نگه داشته می‌شوند
+import { request } from "./api.js";
 
-let productsCache = null;
+let catalogCache = null;
 let bannersCache = null;
 let promotionsCache = null;
 let reviewsCache = null;
 
-async function fetchJson(url) {
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`خطا در بارگذاری داده‌ها (کد ${response.status})`);
-  }
-  return response.json();
-}
-
-export async function loadData() {
-  if (!productsCache) {
-    productsCache = await fetchJson(PRODUCTS_URL);
-  }
-  return productsCache;
-}
-
+// نظرات و امتیاز میانگین از بک‌اند؛ بک‌اند همه نظرها را در یک صفحه می‌دهد
 export async function loadReviews() {
   if (!reviewsCache) {
-    const data = await fetchJson(REVIEWS_URL);
-    reviewsCache = data.reviews;
+    const data = await request("/products/1/reviews?page=1&page_size=50");
+    reviewsCache = data.items;
+    reviewsCache.average = data.average;
   }
   return reviewsCache;
 }
 
+// محصولات و دسته‌ها: همه محصولات با یک درخواست گرفته می‌شوند
 export async function loadCatalog() {
-  const data = await loadData();
-  const reviews = await loadReviews();
+  if (!catalogCache) {
+    const [categories, page] = await Promise.all([
+      request("/categories"),
+      request("/products?page=1&page_size=100"),
+    ]);
 
-  const labels = Object.fromEntries(
-    data.categories.map((category) => [category.slug, category.label])
-  );
+    const labels = Object.fromEntries(categories.map((c) => [c.slug, c.label]));
 
-  const rating = reviews.length
-    ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length
-    : 0;
+    const reviews = await loadReviews();
+    const rating = reviews.average ?? 0;
 
-  const products = data.products.map((product) => ({
-    ...product,
-    rating,
-    reviewCount: reviews.length,
-  }));
+    const products = page.items.map((product) => ({
+      ...product,
+      rating,
+      reviewCount: reviews.length,
+    }));
 
-  return {
-    products,
-    categories: data.categories,
-    labels,
-  };
+    catalogCache = { products, categories, labels };
+  }
+  return catalogCache;
 }
 
 export async function loadBanners() {
   if (!bannersCache) {
-    const data = await fetchJson(BANNERS_URL);
-    bannersCache = data.banners;
+    bannersCache = await request("/banners");
   }
   return bannersCache;
 }
 
 export async function loadPromotions() {
   if (!promotionsCache) {
-    const data = await fetchJson(PROMOTIONS_URL);
-    promotionsCache = data.promotions;
+    promotionsCache = await request("/promotions");
   }
   return promotionsCache;
+}
+
+// پاک کردن کش؛ بعد از تغییرات مثل ثبت سفارش یا تغییر موجودی فراخوانی می‌شود
+export function clearCatalogCache() {
+  catalogCache = null;
 }

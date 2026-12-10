@@ -1,16 +1,16 @@
-// صفحه حساب کاربری: دسکتاپ با منوی کناری، موبایل با صفحه اصلی آیکون‌ها و فهرست
+// صفحه حساب کاربری: اطلاعات، آدرس‌ها، دسترس‌پذیری و علاقه‌مندی‌ها از بک‌اند؛ سفارش‌ها هنوز محلی هستند
 import { loadCatalog } from "../core/data.js";
 import { navigate, setView } from "../core/router.js";
 import { escapeHtml, formatNumber, formatPrice } from "../core/utils.js";
-import { getOrders, orderStatus, STATUSES } from "../core/orders.js";
+import { getOrders, STATUSES } from "../core/orders.js";
 import {
   ACCESSIBILITY_OPTIONS,
   addAddress,
   getAccessibility,
   getAddresses,
-  getFavorites,
   getProfile,
   isLoggedIn,
+  loadFavoriteItems,
   logout,
   removeAddress,
   saveAccessibility,
@@ -24,6 +24,7 @@ import { bentoMarkup, trackWidgetMarkup, bindTrackWidget } from "./track.js";
 const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
 const PHONE_PATTERN = /^09\d{9}$/;
 const POSTAL_PATTERN = /^\d{10}$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const svg = (body) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
@@ -43,14 +44,14 @@ const SECTIONS = [
 
 // سه آیکون صفحه اصلی گوشی: میانبر به فیلتر سفارش‌ها
 const HUB_TILES = [
-  { key: "current", title: "سفارش‌های جاری", short: "جاری", src: "assets/images/account/current.webp", href: "#/account/orders/current" },
-  { key: "delivered", title: "تحویل داده شده", short: "تحویل داده شده", src: "assets/images/account/delivered.webp", href: "#/account/orders/delivered" },
-  { key: "cancelled", title: "لغو شده", short: "لغو شده", src: "assets/images/account/cancelled.webp", href: "#/account/orders/cancelled" },
+  { title: "سفارش‌های جاری", short: "جاری", src: "assets/images/account/current.webp", href: "#/account/orders/current" },
+  { title: "تحویل داده شده", short: "تحویل داده شده", src: "assets/images/account/delivered.webp", href: "#/account/orders/delivered" },
+  { title: "لغو شده", short: "لغو شده", src: "assets/images/account/cancelled.webp", href: "#/account/orders/cancelled" },
 ];
 
 const ORDER_FILTERS = {
-  current: { title: "سفارش‌های جاری", test: (o) => !o.cancelled && orderStatus(o) < STATUSES.length - 1 },
-  delivered: { title: "تحویل داده شده", test: (o) => !o.cancelled && orderStatus(o) === STATUSES.length - 1 },
+  current: { title: "سفارش‌های جاری", test: (o) => !o.cancelled && o.status_index < STATUSES.length - 1 },
+  delivered: { title: "تحویل داده شده", test: (o) => !o.cancelled && o.status_index === STATUSES.length - 1 },
   cancelled: { title: "لغو شده", test: (o) => Boolean(o.cancelled) },
 };
 
@@ -85,11 +86,8 @@ function showMsg(form, text, ok) {
 }
 
 // ---------- بدنه هر بخش ----------
-function profileBody() {
-  const p = getProfile();
-  const addresses = getAddresses();
-  const access = getAccessibility();
-  const name = [p.firstName, p.lastName].filter(Boolean).join(" ");
+function profileBody(profile, addresses, access) {
+  const name = [profile.first_name, profile.last_name].filter(Boolean).join(" ");
 
   const addressRows = addresses.length
     ? addresses
@@ -124,8 +122,8 @@ function profileBody() {
       <table class="acc-table">
         <tbody>
           <tr><th>نام و نام خانوادگی</th><td>${val(name)}</td></tr>
-          <tr><th>شماره موبایل</th><td class="ltr">${val(p.phone)}</td></tr>
-          <tr><th>ایمیل</th><td class="ltr">${val(p.email)}</td></tr>
+          <tr><th>شماره موبایل</th><td class="ltr">${val(profile.phone)}</td></tr>
+          <tr><th>ایمیل</th><td class="ltr">${val(profile.email)}</td></tr>
         </tbody>
       </table>
     </div>
@@ -152,16 +150,15 @@ function profileBody() {
   `;
 }
 
-function editBody() {
-  const p = getProfile();
+function editBody(profile) {
   return `
     ${sectionTitle("ویرایش پروفایل")}
     <form class="acc-card acc-form" novalidate>
       <div class="acc-grid">
-        ${field("firstName", "نام", p.firstName)}
-        ${field("lastName", "نام خانوادگی", p.lastName)}
-        ${field("phone", "شماره موبایل", p.phone, "tel")}
-        ${field("email", "ایمیل (اختیاری)", p.email, "email")}
+        ${field("first_name", "نام", profile.first_name)}
+        ${field("last_name", "نام خانوادگی", profile.last_name)}
+        ${field("phone", "شماره موبایل", profile.phone, "tel")}
+        ${field("email", "ایمیل (اختیاری)", profile.email ?? "", "email")}
       </div>
       <p class="acc-msg" hidden></p>
       <button type="submit" class="btn btn-primary btn-md">ذخیره تغییرات</button>
@@ -169,8 +166,7 @@ function editBody() {
   `;
 }
 
-function addressesBody() {
-  const list = getAddresses();
+function addressesBody(list) {
   return `
     ${sectionTitle("آدرس‌های من")}
     ${list.length
@@ -208,12 +204,11 @@ function addressesBody() {
   `;
 }
 
-// وضعیت نمایشی: لغو شده قرمز، تحویل داده شده سبز، بقیه زرد
+// وضعیت نمایشی سفارش‌ها (هنوز محلی): لغو شده قرمز، تحویل داده شده سبز، بقیه زرد
 function orderState(order) {
   if (order.cancelled) return { label: "لغو شده", cls: "is-cancelled" };
-  const index = orderStatus(order);
-  const delivered = index === STATUSES.length - 1;
-  return { label: STATUSES[index], cls: delivered ? "is-delivered" : "is-transit" };
+  const delivered = order.status_index === STATUSES.length - 1;
+  return { label: order.status_label, cls: delivered ? "is-delivered" : "is-transit" };
 }
 
 function orderRow(order) {
@@ -228,7 +223,7 @@ function orderRow(order) {
         <span class="acct-code">${val(order.code)}</span>
         <p class="acct-name">${val(items[0]?.name)}</p>
         ${extra > 0 ? `<small class="acct-more">و ${formatNumber(extra)} محصول دیگر</small>` : ""}
-        <span class="acct-date">${fmtDate(order.createdAt)}</span>
+        <span class="acct-date">${fmtDate(order.created_at)}</span>
       </div>
       <div class="acct-side">
         <span class="acct-status ${state.cls}">${state.label}</span>
@@ -239,8 +234,7 @@ function orderRow(order) {
   `;
 }
 
-function ordersBody(filter = null) {
-  const all = getOrders();
+function ordersBody(all, filter = null) {
   const orders = filter ? all.filter(ORDER_FILTERS[filter].test) : all;
   const title = filter ? ORDER_FILTERS[filter].title : "سفارش‌های من";
 
@@ -293,18 +287,8 @@ function aboutBody() {
   `;
 }
 
-const BODIES = {
-  profile: profileBody,
-  edit: editBody,
-  addresses: addressesBody,
-  track: trackBody,
-  about: aboutBody,
-};
-
 // ---------- صفحه اصلی گوشی: سه آیکون و فهرست ----------
-function hubMarkup() {
-  const p = getProfile();
-
+function hubMarkup(profile) {
   const tiles = HUB_TILES.map(
     (tile) => `
       <a href="${tile.href}" class="hub-tile" aria-label="${tile.title}">
@@ -330,7 +314,7 @@ function hubMarkup() {
 
   return `
     <section class="acc-hub">
-      <p class="hub-hello">${p.firstName ? `سلام، ${escapeHtml(p.firstName)}` : "حساب کاربری"}</p>
+      <p class="hub-hello">${profile.first_name ? `سلام، ${escapeHtml(profile.first_name)}` : "حساب کاربری"}</p>
       <div class="hub-tiles">${tiles}</div>
       <nav class="hub-list">${items}</nav>
     </section>
@@ -338,9 +322,8 @@ function hubMarkup() {
 }
 
 // ---------- چیدمان دسکتاپ و داخلی گوشی ----------
-function layout(active, body) {
-  const p = getProfile();
-  const hello = p.firstName ? `سلام، ${escapeHtml(p.firstName)}` : "خوش آمدید";
+function layout(active, body, profile) {
+  const hello = profile.first_name ? `سلام، ${escapeHtml(profile.first_name)}` : "خوش آمدید";
 
   return `
     <div class="acc-page">
@@ -383,56 +366,76 @@ function bindBack() {
 // ---------- رویدادها ----------
 function bindEdit() {
   const form = document.querySelector(".acc-form");
-  form.addEventListener("submit", (event) => {
+  if (!form) return;
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const data = Object.fromEntries(new FormData(form).entries());
     const phone = toLatin(data.phone ?? "").trim();
+    const email = (data.email ?? "").trim();
 
-    if (!data.firstName?.trim() || !data.lastName?.trim()) {
+    if (!data.first_name?.trim() || !data.last_name?.trim()) {
       return showMsg(form, "نام و نام خانوادگی را وارد کنید.", false);
     }
     if (!PHONE_PATTERN.test(phone)) {
       return showMsg(form, "شماره موبایل معتبر نیست.", false);
     }
+    if (email && !EMAIL_PATTERN.test(email)) {
+      return showMsg(form, "ایمیل معتبر نیست.", false);
+    }
 
-    saveProfile({
-      firstName: data.firstName.trim(),
-      lastName: data.lastName.trim(),
-      phone,
-      email: (data.email ?? "").trim(),
-    });
-    showMsg(form, "تغییرات ذخیره شد.", true);
+    try {
+      await saveProfile({
+        first_name: data.first_name.trim(),
+        last_name: data.last_name.trim(),
+        phone,
+        // ایمیل خالی باید null فرستاده شود
+        email: email || null,
+      });
+      showMsg(form, "تغییرات ذخیره شد.", true);
+    } catch (error) {
+      showMsg(form, error.message, false);
+    }
   });
 }
 
 function bindAddresses() {
   const form = document.querySelector(".addr-form");
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const data = Object.fromEntries(new FormData(form).entries());
-    const postal = toLatin(data.postal ?? "").trim();
+  if (form) {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      const province = (data.province ?? "").trim();
+      const city = (data.city ?? "").trim();
+      const address = (data.address ?? "").trim();
+      const postal = toLatin(data.postal ?? "").trim();
 
-    if (!data.province?.trim() || !data.city?.trim() || !data.address?.trim()) {
-      return showMsg(form, "استان، شهر و آدرس را کامل کنید.", false);
-    }
-    if (!POSTAL_PATTERN.test(postal)) {
-      return showMsg(form, "کد پستی باید ۱۰ رقم باشد.", false);
-    }
+      if (province.length < 2 || city.length < 2 || address.length < 5) {
+        return showMsg(form, "استان، شهر و آدرس را کامل کنید.", false);
+      }
+      if (!POSTAL_PATTERN.test(postal)) {
+        return showMsg(form, "کد پستی باید ۱۰ رقم باشد.", false);
+      }
 
-    addAddress({
-      province: data.province.trim(),
-      city: data.city.trim(),
-      address: data.address.trim(),
-      postal,
+      try {
+        await addAddress({ province, city, address, postal });
+        await renderAccount({ section: "addresses" });
+      } catch (error) {
+        showMsg(form, error.message, false);
+      }
     });
-    renderAccount({ section: "addresses" });
-  });
+  }
 
-  document.querySelector(".acc-body").addEventListener("click", (event) => {
+  document.querySelector(".acc-body")?.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-remove-address]");
     if (!button) return;
-    removeAddress(Number(button.dataset.removeAddress));
-    renderAccount({ section: "addresses" });
+
+    try {
+      await removeAddress(Number(button.dataset.removeAddress));
+      await renderAccount({ section: "addresses" });
+    } catch (error) {
+      window.alert(error.message);
+    }
   });
 }
 
@@ -440,13 +443,18 @@ function bindProfile() {
   const form = document.querySelector(".access-card");
   if (!form) return;
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const value = Object.fromEntries(
       ACCESSIBILITY_OPTIONS.map((option) => [option.key, form.elements[option.key].checked])
     );
-    saveAccessibility(value);
-    showMsg(form, "تنظیمات دسترس‌پذیری ذخیره شد.", true);
+
+    try {
+      await saveAccessibility(value);
+      showMsg(form, "تنظیمات دسترس‌پذیری ذخیره شد.", true);
+    } catch (error) {
+      showMsg(form, error.message, false);
+    }
   });
 }
 
@@ -459,26 +467,59 @@ function bindOrders() {
   });
 }
 
-function renderFavoritesGrid() {
+// فهرست علاقه‌مندی‌ها از بک‌اند خوانده و روی کارت‌ها نمایش داده می‌شود
+async function renderFavoritesGrid() {
   const grid = document.querySelector(".acc-fav-grid");
-  if (!grid || !grid.isConnected || !catalog) return;
+  if (!grid || !grid.isConnected) return;
 
-  const ids = getFavorites();
-  const items = catalog.products.filter((p) => ids.includes(p.id));
+  try {
+    const [favorites, loaded] = await Promise.all([
+      loadFavoriteItems(),
+      catalog ? Promise.resolve(catalog) : loadCatalog(),
+    ]);
+    catalog = loaded;
 
-  grid.innerHTML = items.length
-    ? items.map((p) => productCard(p, catalog.labels[p.category])).join("")
-    : `<div class="acc-card acc-empty acc-fav-empty">
-         <p>هنوز محصولی به علاقه‌مندی‌ها اضافه نشده است.</p>
-         <a href="#/products" class="btn btn-outline btn-md">مشاهده محصولات</a>
-       </div>`;
+    const ids = favorites.map((item) => item.product_id);
+    const items = catalog.products.filter((p) => ids.includes(p.id));
 
-  syncFavoriteButtons();
+    grid.innerHTML = items.length
+      ? items.map((p) => productCard(p, catalog.labels[p.category])).join("")
+      : `<div class="acc-card acc-empty acc-fav-empty">
+           <p>هنوز محصولی به علاقه‌مندی‌ها اضافه نشده است.</p>
+           <a href="#/products" class="btn btn-outline btn-md">مشاهده محصولات</a>
+         </div>`;
+
+    syncFavoriteButtons();
+  } catch (error) {
+    grid.innerHTML = errorBox(error.message);
+  }
 }
 
+// با هر تغییر علاقه‌مندی، فهرست به‌روز می‌شود
 window.addEventListener("favorites-change", renderFavoritesGrid);
 
 // ---------- ورودی صفحه ----------
+async function buildBody(key, profile, filter) {
+  if (key === "profile") {
+    const [addresses, access] = await Promise.all([getAddresses(), getAccessibility()]);
+    return profileBody(profile, addresses, access);
+  }
+  if (key === "edit") return editBody(profile);
+  if (key === "addresses") return addressesBody(await getAddresses());
+  if (key === "orders") return ordersBody(await getOrders(), filter && ORDER_FILTERS[filter] ? filter : null);
+  if (key === "track") return trackBody();
+  if (key === "about") return aboutBody();
+  return profileBody(profile, await getAddresses(), await getAccessibility());
+}
+
+function bindFor(key) {
+  if (key === "profile") bindProfile();
+  if (key === "edit") bindEdit();
+  if (key === "addresses") bindAddresses();
+  if (key === "orders") bindOrders();
+  if (key === "track") bindTrackWidget();
+}
+
 export async function renderAccount({ section = "hub", filter = null } = {}) {
   if (!isLoggedIn()) {
     navigate("/auth");
@@ -486,44 +527,37 @@ export async function renderAccount({ section = "hub", filter = null } = {}) {
   }
 
   if (section === "logout") {
-    logout();
+    await logout();
     navigate("/auth");
     return;
   }
 
   // /account در گوشی صفحه اصلی آیکون‌ها را نشان می‌دهد و در دسکتاپ بخش اطلاعات شخصی
-  if (section === "hub") {
-    if (isMobile()) {
-      setView(hubMarkup());
+  const wantsHub = section === "hub";
+  if (wantsHub && !isMobile()) section = "profile";
+
+  try {
+    const profile = await getProfile();
+
+    if (wantsHub && isMobile()) {
+      setView(hubMarkup(profile));
       return;
     }
-    section = "profile";
-  }
 
-  const key = SECTIONS.some((s) => s.key === section) ? section : "profile";
+    const key = SECTIONS.some((s) => s.key === section) ? section : "profile";
 
-  if (key === "favorites") {
-    setView(layout(key, favoritesBody()));
-    bindBack();
-    try {
-      catalog = catalog ?? (await loadCatalog());
-      renderFavoritesGrid();
-    } catch (error) {
-      setView(layout(key, errorBox(error.message)));
+    if (key === "favorites") {
+      setView(layout(key, favoritesBody(), profile));
       bindBack();
+      await renderFavoritesGrid();
+      return;
     }
-    return;
+
+    const body = await buildBody(key, profile, filter);
+    setView(layout(key, body, profile));
+    bindBack();
+    bindFor(key);
+  } catch (error) {
+    setView(errorBox(error.message));
   }
-
-  const activeFilter = key === "orders" && filter && ORDER_FILTERS[filter] ? filter : null;
-  const body = key === "orders" ? ordersBody(activeFilter) : BODIES[key]();
-
-  setView(layout(key, body));
-  bindBack();
-
-  if (key === "edit") bindEdit();
-  if (key === "addresses") bindAddresses();
-  if (key === "profile") bindProfile();
-  if (key === "orders") bindOrders();
-  if (key === "track") bindTrackWidget();
 }

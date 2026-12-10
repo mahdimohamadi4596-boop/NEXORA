@@ -2,12 +2,12 @@
 import { loadCatalog } from "../core/data.js";
 import { setView } from "../core/router.js";
 import { escapeHtml, formatNumber, formatPrice } from "../core/utils.js";
-import { getCart, updateCartBadge, getPromo, clearPromo, PROMO_PERCENT } from "../core/cart.js";
-import { createOrder, randomPaymentSuccess } from "../core/orders.js";
+import { getCart, updateCartBadge, getPromo, syncCart, PROMO_PERCENT } from "../core/cart.js";
+import { createOrder } from "../core/orders.js";
+import { isLoggedIn } from "../core/user.js";
 import { errorBox, skeletonCheckout } from "../components/ui.js";
 
 const SHIPPING_COST = 45000;
-const CART_KEY = "nexora-cart";
 const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
 const PHONE_PATTERN = /^09\d{9}$/;
 const POSTAL_PATTERN = /^\d{10}$/;
@@ -238,12 +238,14 @@ function showError(form, error) {
     return;
   }
 
-  form.querySelector(`[data-field="${error.field}"]`)?.classList.add("is-invalid");
+  if (error.field) {
+    form.querySelector(`[data-field="${error.field}"]`)?.classList.add("is-invalid");
+  }
   box.textContent = error.message;
   box.hidden = false;
 }
 
-function submitForm(form) {
+async function submitForm(form) {
   const values = Object.fromEntries(new FormData(form).entries());
   draft = {
     ...values,
@@ -255,13 +257,37 @@ function submitForm(form) {
   showError(form, error);
   if (error) return;
 
-  // نتیجه تصادفی فقط برای پرداخت اینترنتی
-  if (draft.payment === "online" && !randomPaymentSuccess()) {
-    showFailure();
+  if (!isLoggedIn()) {
+    window.location.hash = "/auth";
     return;
   }
 
-  placeOrder();
+  const button = form.querySelector(".ck-submit");
+  button.disabled = true;
+  button.textContent = "در حال ثبت...";
+
+  try {
+    const order = await createOrder({
+      full_name: draft.fullName.trim(),
+      phone: draft.phone,
+      province: draft.province.trim(),
+      city: draft.city.trim(),
+      address: draft.address.trim(),
+      postal: draft.postal,
+      note: (draft.note ?? "").trim(),
+      payment: draft.payment,
+    });
+    showSuccess(order);
+  } catch (error) {
+    // پرداخت ناموفق (۴۰۲) یا اقساطی (۴۰۰) با پیام سرور نمایش داده می‌شود
+    if (error.status === 402) {
+      showFailure();
+    } else {
+      showError(form, { field: null, message: error.message });
+      button.disabled = false;
+      button.textContent = "ثبت سفارش";
+    }
+  }
 }
 
 function showFailure() {
@@ -304,6 +330,8 @@ function placeOrder() {
 }
 
 function showSuccess(order) {
+  // سبد روی سرور خالی شده؛ کش را به‌روز می‌کنیم و بعد شمارنده را تنظیم می‌کنیم
+  syncCart().catch(() => {}).finally(updateCartBadge);
   setView(`
     <section class="ck-result">
       <h1>سفارش شما ثبت شد</h1>

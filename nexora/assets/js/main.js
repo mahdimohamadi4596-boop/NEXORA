@@ -1,8 +1,8 @@
 // نقطه ورود اصلی NEXORA
 import { registerRoute, startRouter, navigate } from "./core/router.js";
 import { loadCatalog } from "./core/data.js";
-import { updateCartBadge } from "./core/cart.js";
-import { isLoggedIn, initFavoriteButtons } from "./core/user.js";
+import { updateCartBadge, syncCart, mergeGuestCart } from "./core/cart.js";
+import { isLoggedIn, initFavoriteButtons, getFavorites, syncFavoriteButtons } from "./core/user.js";
 import { renderHome } from "./pages/home.js";
 import { renderProducts } from "./pages/products.js";
 import { renderCategories } from "./pages/categories.js";
@@ -126,6 +126,15 @@ function init() {
   renderFooter();
   initCompare();
   initFavoriteButtons();
+  // سبد: کاربر وارد شده سبدش را از سرور می‌گیرد و سبد مهمان (اگر باشد) ادغام می‌شود
+  if (isLoggedIn()) {
+    mergeGuestCart().catch(() => syncCart().catch(() => {}));
+  }
+
+  // بعد از راه‌اندازی، علاقه‌مندی‌های کاربر وارد شده از سرور خوانده می‌شوند
+  if (isLoggedIn()) {
+    getFavorites().then(syncFavoriteButtons).catch(() => {});
+  }
 
   // بعد از ورود یا خروج، هدر و شمارنده سبد دوباره ساخته می‌شوند
   window.addEventListener("session-change", () => {

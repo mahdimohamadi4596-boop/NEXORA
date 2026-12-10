@@ -1,7 +1,7 @@
-// صفحه پیگیری سفارش: مسیر زنده، جستجو با کد، و کارت سفارش‌های این دستگاه
+// صفحه پیگیری سفارش: مسیر زنده، جستجو با کد، کارت سفارش‌ها و لغو از بک‌اند
 import { setView } from "../core/router.js";
 import { escapeHtml, formatNumber, formatPrice } from "../core/utils.js";
-import { STATUSES, findOrder, orderStatus } from "../core/orders.js";
+import { STATUSES, findOrder, getOrders, cancelOrder } from "../core/orders.js";
 
 const REFRESH_MS = 15000;
 const VISIBLE_ORDERS = 4;
@@ -47,7 +47,9 @@ function timeline(current) {
 }
 
 function detail(order) {
-  const { shipping } = order;
+  const cancelBtn = order.cancelled
+    ? `<span class="track-cancelled">این سفارش لغو شده است</span>`
+    : `<button type="button" class="track-cancel" data-cancel="${escapeHtml(order.code)}">لغو سفارش</button>`;
 
   return `
     <article class="track-card">
@@ -55,49 +57,52 @@ function detail(order) {
         <span>کد پیگیری</span>
         <strong>${escapeHtml(order.code)}</strong>
       </header>
-      ${timeline(orderStatus(order))}
+      ${timeline(order.status_index)}
       <div class="track-meta">
         <span>${PAYMENT_LABELS[order.payment]}</span>
-        <span>گیرنده: ${escapeHtml(order.buyer.fullName)} — ${escapeHtml(order.buyer.phone)}</span>
-        <span>نشانی: ${escapeHtml(shipping.province)}، ${escapeHtml(shipping.city)}، ${escapeHtml(shipping.address)} (کد پستی ${escapeHtml(shipping.postal)})</span>
-        <span>جمع کل: ${formatPrice(order.total)} (شامل ارسال ${formatPrice(order.shippingCost)})</span>
+        <span>گیرنده: ${escapeHtml(order.buyer_name)} — ${escapeHtml(order.buyer_phone)}</span>
+        <span>نشانی: ${escapeHtml(order.province)}، ${escapeHtml(order.city)}، ${escapeHtml(order.address)} (کد پستی ${escapeHtml(order.postal)})</span>
+        <span>جمع کل: ${formatPrice(order.total)} (شامل ارسال ${formatPrice(order.shipping_cost)})</span>
       </div>
+      <div class="track-actions">${cancelBtn}</div>
     </article>
   `;
 }
 
 function startLive() {
   clearInterval(timer);
-  timer = setInterval(() => {
+  timer = setInterval(async () => {
     const result = document.querySelector(".track-result");
-    const order = activeCode ? findOrder(activeCode) : null;
-
-    if (!result?.isConnected || !order) {
+    if (!result?.isConnected || !activeCode) {
       clearInterval(timer);
       return;
     }
-    result.innerHTML = detail(order);
+    try {
+      const order = await findOrder(activeCode);
+      result.innerHTML = detail(order);
+    } catch {
+      // اگر خطا بود، سفارش قبلی روی صفحه می‌ماند
+    }
   }, REFRESH_MS);
 }
 
-function show(code) {
+async function show(code) {
   const msg = document.querySelector(".track-msg");
   const result = document.querySelector(".track-result");
-  const order = findOrder(code);
 
-  if (!order) {
+  try {
+    const order = await findOrder(code);
+    activeCode = order.code;
+    msg.hidden = true;
+    result.innerHTML = detail(order);
+    startLive();
+  } catch (error) {
     activeCode = null;
     clearInterval(timer);
-    msg.textContent = "سفارشی با این کد پیدا نشد.";
+    msg.textContent = error.status === 404 ? "سفارشی با این کد پیدا نشد." : error.message;
     msg.hidden = false;
     result.innerHTML = "";
-    return;
   }
-
-  activeCode = order.code;
-  msg.hidden = true;
-  result.innerHTML = detail(order);
-  startLive();
 }
 
 // ---------- کارت سفارش‌ها با شبکه‌ی بنتو ----------
@@ -129,67 +134,6 @@ export function bentoMarkup(items = []) {
   return `<div class="bento bento-${shown.length}">${cells}</div>`;
 }
 
-function orderCard(order) {
-  const index = orderStatus(order);
-  const delivered = index === STATUSES.length - 1;
-
-  return `
-    <article class="order-card">
-      <div class="order-media">${bentoMarkup(order.items)}</div>
-      <div class="order-info">
-        <div class="order-code-row">
-          <span class="order-code">${escapeHtml(order.code)}</span>
-          <button type="button" class="order-copy" data-copy="${escapeHtml(order.code)}">
-            ${COPY_ICON}<span>کپی</span>
-          </button>
-        </div>
-        <div class="order-total">
-          <span>جمع کل</span>
-          <strong>${formatPrice(order.total)}</strong>
-        </div>
-        <span class="order-status ${delivered ? "is-delivered" : ""}">${STATUSES[index]}</span>
-        <button type="button" class="order-detail" data-detail="${escapeHtml(order.code)}">مشاهده جزئیات</button>
-      </div>
-    </article>
-  `;
-}
-
-function ordersSection(orders) {
-  if (!orders.length) return "";
-
-  const first = orders.slice(0, VISIBLE_ORDERS);
-  const rest = orders.slice(VISIBLE_ORDERS);
-
-  return `
-    <h2 class="track-subtitle">سفارش‌های این دستگاه</h2>
-    <div class="order-list">${first.map(orderCard).join("")}</div>
-    ${rest.length ? `
-      <div class="order-list order-more" hidden>${rest.map(orderCard).join("")}</div>
-      <div class="order-actions">
-        <button type="button" class="order-all">همه سفارش‌ها (${formatNumber(orders.length)})</button>
-      </div>
-    ` : ""}
-  `;
-}
-
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const field = document.createElement("textarea");
-    field.value = text;
-    field.setAttribute("readonly", "");
-    field.style.position = "fixed";
-    field.style.opacity = "0";
-    document.body.appendChild(field);
-    field.select();
-    const ok = document.execCommand("copy");
-    field.remove();
-    return ok;
-  }
-}
-
 // ---------- صفحه ----------
 // کادر پیگیری: قابل استفاده در صفحه «پیگیری سفارش» و داخل حساب کاربری
 export function trackWidgetMarkup() {
@@ -216,6 +160,20 @@ export function bindTrackWidget() {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     show(event.currentTarget.elements.code.value);
+  });
+
+  // لغو سفارش: بعد از لغو، وضعیت روی صفحه به‌روز می‌شود
+  document.querySelector(".track-result").addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-cancel]");
+    if (!button) return;
+    button.disabled = true;
+    try {
+      const order = await cancelOrder(button.dataset.cancel);
+      document.querySelector(".track-result").innerHTML = detail(order);
+    } catch (error) {
+      button.disabled = false;
+      window.alert(error.message);
+    }
   });
 
   // اگر از صفحه «سفارش‌های من» آمده باشد، کد خودکار وارد و سفارش نمایش داده می‌شود

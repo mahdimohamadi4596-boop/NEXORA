@@ -206,12 +206,12 @@ function restorePromo() {
     : { applied: false, code: "", type: "", text: "" };
 }
 
-function applyPromo(root) {
+async function applyPromo(root) {
   const code = root.querySelector(".promo-input").value.trim().toUpperCase();
 
   if (!code) {
     promo = { applied: false, code: "", type: "is-error", text: "کد تخفیف را وارد کنید." };
-    clearPromo();
+    await clearPromo();
   } else if (code === PROMO_CODE) {
     promo = {
       applied: true,
@@ -219,10 +219,10 @@ function applyPromo(root) {
       type: "is-success",
       text: `کد تخفیف ${formatNumber(PROMO_PERCENT)}٪ اعمال شد.`,
     };
-    setPromo(code);
+    await setPromo(code);
   } else {
     promo = { applied: false, code, type: "is-error", text: "کد تخفیف معتبر نیست." };
-    clearPromo();
+    await clearPromo();
   }
 
   draw();

@@ -1,6 +1,7 @@
-// ورود و ثبت‌نام: ظاهری و نمایشی؛ اعتبارسنجی انجام می‌شود اما اطلاعات به سرور فرستاده نمی‌شود
+// ورود و ثبت‌نام: اعتبارسنجی در مرورگر و ارسال به بک‌اند
 import { navigate, setView } from "../core/router.js";
-import { isLoggedIn, login } from "../core/user.js";
+import { isLoggedIn, login, register } from "../core/user.js";
+import { mergeGuestCart } from "../core/cart.js";
 import { escapeHtml } from "../core/utils.js";
 
 const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
@@ -64,7 +65,7 @@ export function renderAuth() {
         ${REGISTER_FORM}
         <p class="auth-msg" hidden></p>
       </div>
-      <p class="auth-note">این بخش نمایشی است و اطلاعات واقعی ذخیره یا بررسی نمی‌شود.</p>
+      <p class="auth-note">برای ورود و ثبت‌نام، اطلاعات به سرور NEXORA ارسال می‌شود.</p>
     </section>
   `);
 
@@ -81,6 +82,17 @@ function bind() {
     msg.hidden = false;
   };
 
+  // در حین ارسال، دکمه غیرفعال می‌شود تا چند بار ارسال نشود
+  const setBusy = (form, busy) => {
+    const submit = form.querySelector(".auth-submit");
+    submit.disabled = busy;
+    submit.textContent = busy ? "لطفاً صبر کنید..." : submit.dataset.label;
+  };
+
+  page.querySelectorAll(".auth-submit").forEach((button) => {
+    button.dataset.label = button.textContent;
+  });
+
   page.querySelectorAll(".auth-tabs button").forEach((tab) => {
     tab.addEventListener("click", () => {
       const mode = tab.dataset.mode;
@@ -95,33 +107,58 @@ function bind() {
     say("بازیابی رمز عبور در نسخه نمایشی فعال نیست.");
   });
 
-  page.querySelector('[data-form="login"]').addEventListener("submit", (event) => {
+  page.querySelector('[data-form="login"]').addEventListener("submit", async (event) => {
     event.preventDefault();
-    const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
     const contact = toLatin(data.contact ?? "").trim();
+    const password = data.password ?? "";
     const isPhone = PHONE_PATTERN.test(contact);
 
     if (!contact) return say("شماره موبایل یا ایمیل را وارد کنید.");
     if (!isPhone && !EMAIL_PATTERN.test(contact)) return say("شماره موبایل یا ایمیل معتبر نیست.");
-    if ((data.password ?? "").length < 6) return say("رمز عبور حداقل ۶ کاراکتر است.");
+    if (password.length < 6) return say("رمز عبور حداقل ۶ کاراکتر است.");
 
-    login({ phone: isPhone ? contact : "", email: isPhone ? "" : contact });
-    navigate("/account");
+    setBusy(form, true);
+    try {
+      await login(contact, password);
+      await mergeGuestCart().catch(() => {});
+      navigate("/account");
+    } catch (error) {
+      say(error.message);
+      setBusy(form, false);
+    }
   });
 
-  page.querySelector('[data-form="register"]').addEventListener("submit", (event) => {
+  page.querySelector('[data-form="register"]').addEventListener("submit", async (event) => {
     event.preventDefault();
-    const data = Object.fromEntries(new FormData(event.currentTarget).entries());
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
     const phone = toLatin(data.phone ?? "").trim();
     const email = (data.email ?? "").trim();
+    const password = data.password ?? "";
 
     if (!data.firstName?.trim() || !data.lastName?.trim()) return say("نام و نام خانوادگی را وارد کنید.");
     if (!PHONE_PATTERN.test(phone)) return say("شماره موبایل معتبر نیست. مثال: 09123456789");
     if (email && !EMAIL_PATTERN.test(email)) return say("ایمیل معتبر نیست.");
-    if ((data.password ?? "").length < 6) return say("رمز عبور حداقل ۶ کاراکتر است.");
-    if (data.password !== data.repeat) return say("رمز عبور و تکرار آن یکی نیستند.");
+    if (password.length < 6) return say("رمز عبور حداقل ۶ کاراکتر است.");
+    if (password !== data.repeat) return say("رمز عبور و تکرار آن یکی نیستند.");
 
-    login({ firstName: data.firstName.trim(), lastName: data.lastName.trim(), phone, email });
-    navigate("/account");
+    setBusy(form, true);
+    try {
+      await register({
+        first_name: data.firstName.trim(),
+        last_name: data.lastName.trim(),
+        phone,
+        // ایمیل خالی باید null فرستاده شود، چون بک‌اند رشته خالی را قبول نمی‌کند
+        email: email || null,
+        password,
+      });
+      await mergeGuestCart().catch(() => {});
+      navigate("/account");
+    } catch (error) {
+      say(error.message);
+      setBusy(form, false);
+    }
   });
 }
