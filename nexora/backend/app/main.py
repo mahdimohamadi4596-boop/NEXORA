@@ -12,6 +12,18 @@ from app.account import router as account_router
 
 Base.metadata.create_all(bind=engine)
 
+# اگر دیتابیس خالی است (مثلاً بعد از ری‌استارت در Free)، داده‌های دمو را وارد می‌کند
+from app.database import SessionLocal
+from app.models import Product
+from app.seed import seed
+
+_db = SessionLocal()
+try:
+    if _db.query(Product).count() == 0:
+        seed()
+finally:
+    _db.close()
+
 app = FastAPI(title="NEXORA API")
 
 # فرانت‌اند روی پورت ۸۰۰۰ اجرا می‌شود و API روی ۸۰۰۱
