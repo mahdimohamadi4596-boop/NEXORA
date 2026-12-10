@@ -1,0 +1,6 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+nexora/backend/nexora.db
+nexora/_backup_images/
